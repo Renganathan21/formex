@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "type": "editgrid",
+      "key": "items",
+      "label": "Items",
+      "input": true,
+      "components": [
+        {
+          "type": "textfield",
+          "key": "name",
+          "label": "Name",
+          "input": true
+        },
+        {
+          "type": "number",
+          "key": "hours",
+          "label": "Hours",
+          "input": true
+        },
+        {
+          "type": "number",
+          "key": "cost",
+          "label": "Cost",
+          "input": true,
+          "calculateValue": "value = (row.hours || 0) * 50;"
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "key": "submit",
+      "label": "Submit",
+      "action": "submit",
+      "input": true
+    }
+  ]
+}

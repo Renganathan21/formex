@@ -1,0 +1,79 @@
+{
+  "components": [
+    {
+      "type": "textfield",
+      "key": "status",
+      "label": "Status",
+      "input": true
+    },
+    {
+      "type": "number",
+      "key": "amount",
+      "label": "Amount",
+      "input": true
+    },
+    {
+      "type": "number",
+      "key": "fee",
+      "label": "Fee",
+      "input": true,
+      "logic": [
+        {
+          "name": "Fee when approved",
+          "trigger": {
+            "type": "javascript",
+            "javascript": "result = data.status === 'approved';"
+          },
+          "actions": [
+            {
+              "name": "set fee",
+              "type": "value",
+              "value": "value = data.amount * 0.1;"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "textfield",
+      "key": "approver",
+      "label": "Approver",
+      "input": true,
+      "logic": [
+        {
+          "name": "Hide unless approved",
+          "trigger": {
+            "type": "json",
+            "json": {
+              "!==": [
+                {
+                  "var": "data.status"
+                },
+                "approved"
+              ]
+            }
+          },
+          "actions": [
+            {
+              "name": "hide",
+              "type": "property",
+              "property": {
+                "label": "Hidden",
+                "value": "hidden",
+                "type": "boolean"
+              },
+              "state": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "key": "submit",
+      "label": "Submit",
+      "action": "submit",
+      "input": true
+    }
+  ]
+}

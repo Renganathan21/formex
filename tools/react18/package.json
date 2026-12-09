@@ -1,0 +1,11 @@
+{
+  "name": "@formx/react18",
+  "version": "0.0.0",
+  "private": true,
+  "description": "React 18.3 for running the package tests on React 18 (FORMX_REACT=18).",
+  "type": "module",
+  "devDependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  }
+}

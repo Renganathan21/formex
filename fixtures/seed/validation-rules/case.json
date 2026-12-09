@@ -1,0 +1,6 @@
+{
+  "description": "required, minLength, maxLength, pattern, min, max, email, custom JS and validate.json errors.",
+  "tags": [
+    "validation"
+  ]
+}

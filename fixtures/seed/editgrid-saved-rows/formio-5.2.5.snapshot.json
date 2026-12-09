@@ -1,0 +1,28 @@
+{
+  "data": {
+    "items": [
+      {
+        "cost": 200,
+        "hours": 4,
+        "name": "Design"
+      },
+      {
+        "cost": 500,
+        "hours": 10,
+        "name": "Build"
+      }
+    ],
+    "submit": false
+  },
+  "errors": [],
+  "visible": [
+    "items",
+    "items[0].cost",
+    "items[0].hours",
+    "items[0].name",
+    "items[1].cost",
+    "items[1].hours",
+    "items[1].name",
+    "submit"
+  ]
+}

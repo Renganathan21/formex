@@ -1,0 +1,47 @@
+{
+  "name": "@formx/forms-pages",
+  "version": "0.0.0",
+  "description": "FormX Pages: page display mode, formx* page components, code-block sandbox, motion and data sources.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./sandbox-runtime.js": "./dist/sandbox-runtime.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --passWithNoTests",
+    "demo:build": "esbuild demo/host.tsx --bundle --minify --format=iife --jsx=automatic --outfile=demo/host.js --define:process.env.NODE_ENV=\\\"production\\\"",
+    "demo": "npm run demo:build && node demo/server.cjs 4180",
+    "demo:share": "npm run demo:build && node demo/server.cjs 4180 0.0.0.0"
+  },
+  "dependencies": {
+    "@formx/forms-core": "workspace:*",
+    "@formx/forms-react": "workspace:*",
+    "@formx/forms-renderer": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": "^18.3.0 || >=19.0.0",
+    "react-dom": "^18.3.0 || >=19.0.0"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/react": "16.3.3",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@formx/forms-builder": "workspace:*",
+    "jsdom": "26.1.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}

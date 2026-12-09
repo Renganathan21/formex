@@ -1,0 +1,42 @@
+{
+  "name": "@formx/forms-grid",
+  "version": "0.1.0",
+  "description": "Data Sheet: virtualised, spreadsheet-style editing for array data (formxDataSheet).",
+  "license": "UNLICENSED",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@formx/forms-core": "workspace:*",
+    "@formx/forms-react": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": "^18.3.0 || >=19.0.0",
+    "react-dom": "^18.3.0 || >=19.0.0"
+  },
+  "devDependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.9",
+    "@testing-library/dom": "^10.4.2",
+    "jsdom": "^26.1.0"
+  }
+}

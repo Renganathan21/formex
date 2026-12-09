@@ -1,0 +1,23 @@
+{
+  "name": "@formx/compat-harness",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Runs the same schema + submission through stock Form.io 5.2.5 and FormX and diffs submission.data, errors and the visible-component set.",
+  "type": "module",
+  "scripts": {
+    "harness": "tsx src/cli.ts run",
+    "record": "tsx src/cli.ts record",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@formio/js": "5.2.5",
+    "jsdom": "^26.1.0",
+    "@formx/forms-core": "workspace:*"
+  },
+  "devDependencies": {
+    "@formx/forms-builder": "workspace:*",
+    "@types/jsdom": "^21.1.7",
+    "tsx": "^4.20.0"
+  }
+}

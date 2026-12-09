@@ -1,0 +1,16 @@
+{
+  "description": "allowCalculateOverride: the user edit wins after a manual change.",
+  "tags": [
+    "calc"
+  ],
+  "edits": [
+    {
+      "path": "fee",
+      "value": 99
+    },
+    {
+      "path": "base",
+      "value": 200
+    }
+  ]
+}

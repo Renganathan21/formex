@@ -1,0 +1,127 @@
+{
+  "engine": "formx Data Grid",
+  "recordedAt": "2026-11-20T07:48:33.927Z",
+  "cpuThrottle": 4,
+  "react": "production build",
+  "runsPerScenario": 3,
+  "machine": {
+    "platform": "win32",
+    "release": "10.0.26200",
+    "cpu": "11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz",
+    "cores": 8,
+    "memoryGb": 15
+  },
+  "results": [
+    {
+      "id": "render-1000",
+      "label": "Initial render, 1,000 rows × 12 cols, 6 calculated",
+      "rows": 1000,
+      "budget": "< 800 ms",
+      "median": 1856.800000011921,
+      "runs": [
+        1818.9000000059605,
+        1856.800000011921,
+        1933.1000000238419
+      ],
+      "pass": false,
+      "note": "181 rows in the DOM"
+    },
+    {
+      "id": "edit-cell-1000",
+      "label": "Edit one cell, column-sum footer updates (1,000 rows)",
+      "rows": 1000,
+      "budget": "< 50 ms",
+      "median": 571.9000000059605,
+      "runs": [
+        621,
+        571.9000000059605,
+        471.80000001192093
+      ],
+      "pass": false,
+      "note": "1 change event(s)"
+    },
+    {
+      "id": "bulk-roe-600",
+      "label": "Bulk update 600 rows (ROE case)",
+      "rows": 600,
+      "budget": "< 150 ms",
+      "median": 2319.199999988079,
+      "runs": [
+        2319.199999988079,
+        2467.899999976158,
+        2181.5
+      ],
+      "pass": false,
+      "note": "1 change event(s)"
+    },
+    {
+      "id": "filter-5000",
+      "label": "Filter 5,000 rows by text",
+      "rows": 5000,
+      "budget": "< 100 ms",
+      "median": 3623.2000000178814,
+      "runs": [
+        3721.5999999940395,
+        3304.5999999940395,
+        3623.2000000178814
+      ],
+      "pass": false,
+      "note": "3000 of 5000 rows"
+    },
+    {
+      "id": "memory-5000",
+      "label": "Memory, 5,000 rows",
+      "rows": 5000,
+      "budget": "< 150 MB",
+      "median": 50.8,
+      "runs": [
+        50.8,
+        66.2,
+        50.8
+      ],
+      "pass": true,
+      "note": "JS heap after GC; 61 rows in the DOM"
+    },
+    {
+      "id": "render-5000x20",
+      "label": "Initial render, 5,000 rows × 20 cols, 10 calculated",
+      "rows": 5000,
+      "budget": "< 1000 ms",
+      "median": 8771.40000000596,
+      "runs": [
+        8771.40000000596,
+        8225.59999999404,
+        9135.5
+      ],
+      "pass": false,
+      "note": "181 rows in the DOM"
+    },
+    {
+      "id": "edit-cell-5000x20",
+      "label": "Edit one cell, footer updates (5,000 rows × 20 cols)",
+      "rows": 5000,
+      "budget": "< 50 ms",
+      "median": 569.5999999940395,
+      "runs": [
+        844.7999999821186,
+        497.30000001192093,
+        569.5999999940395
+      ],
+      "pass": false,
+      "note": "1 change event(s)"
+    },
+    {
+      "id": "bulk-roe-5000",
+      "label": "Bulk update 5,000 rows (ROE case), no budget",
+      "rows": 5000,
+      "budget": null,
+      "median": 3651.199999988079,
+      "runs": [
+        3651.199999988079,
+        3733.199999988079,
+        3303.2000000178814
+      ],
+      "note": "1 change event(s)"
+    }
+  ]
+}

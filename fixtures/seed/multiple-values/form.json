@@ -1,0 +1,32 @@
+{
+  "components": [
+    {
+      "type": "textfield",
+      "key": "aliases",
+      "label": "Aliases",
+      "input": true,
+      "multiple": true
+    },
+    {
+      "type": "number",
+      "key": "scores",
+      "label": "Scores",
+      "input": true,
+      "multiple": true
+    },
+    {
+      "type": "textfield",
+      "key": "emptyMulti",
+      "label": "Empty multi",
+      "input": true,
+      "multiple": true
+    },
+    {
+      "type": "button",
+      "key": "submit",
+      "label": "Submit",
+      "action": "submit",
+      "input": true
+    }
+  ]
+}

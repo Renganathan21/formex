@@ -1,0 +1,13 @@
+{
+  "description": "calculateValue written as JSON Logic gives the same result as JS.",
+  "tags": [
+    "calc",
+    "jsonlogic"
+  ],
+  "edits": [
+    {
+      "path": "qty",
+      "value": 4
+    }
+  ]
+}

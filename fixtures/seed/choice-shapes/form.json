@@ -1,0 +1,110 @@
+{
+  "components": [
+    {
+      "type": "checkbox",
+      "key": "agree",
+      "label": "Agree",
+      "input": true
+    },
+    {
+      "type": "selectboxes",
+      "key": "channels",
+      "label": "Channels",
+      "input": true,
+      "values": [
+        {
+          "label": "Email",
+          "value": "email"
+        },
+        {
+          "label": "SMS",
+          "value": "sms"
+        }
+      ]
+    },
+    {
+      "type": "radio",
+      "key": "plan",
+      "label": "Plan",
+      "input": true,
+      "values": [
+        {
+          "label": "Basic",
+          "value": "basic"
+        },
+        {
+          "label": "Pro",
+          "value": "pro"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "key": "state",
+      "label": "State",
+      "input": true,
+      "dataSrc": "values",
+      "data": {
+        "values": [
+          {
+            "label": "Kerala",
+            "value": "KL"
+          },
+          {
+            "label": "Tamil Nadu",
+            "value": "TN"
+          }
+        ]
+      }
+    },
+    {
+      "type": "select",
+      "key": "states",
+      "label": "States",
+      "input": true,
+      "multiple": true,
+      "dataSrc": "values",
+      "data": {
+        "values": [
+          {
+            "label": "Kerala",
+            "value": "KL"
+          },
+          {
+            "label": "Tamil Nadu",
+            "value": "TN"
+          }
+        ]
+      }
+    },
+    {
+      "type": "survey",
+      "key": "survey",
+      "label": "Survey",
+      "input": true,
+      "questions": [
+        {
+          "label": "Speed",
+          "value": "speed"
+        }
+      ],
+      "values": [
+        {
+          "label": "Good",
+          "value": "good"
+        },
+        {
+          "label": "Bad",
+          "value": "bad"
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "key": "submit",
+      "label": "Submit",
+      "action": "submit",
+      "input": true
+    }
+  ]
+}

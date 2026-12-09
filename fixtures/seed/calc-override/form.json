@@ -1,0 +1,25 @@
+{
+  "components": [
+    {
+      "type": "number",
+      "key": "base",
+      "label": "Base",
+      "input": true
+    },
+    {
+      "type": "number",
+      "key": "fee",
+      "label": "Fee",
+      "input": true,
+      "allowCalculateOverride": true,
+      "calculateValue": "value = (data.base || 0) * 0.1;"
+    },
+    {
+      "type": "button",
+      "key": "submit",
+      "label": "Submit",
+      "action": "submit",
+      "input": true
+    }
+  ]
+}

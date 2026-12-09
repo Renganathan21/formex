@@ -1,0 +1,66 @@
+{
+  "data": {
+    "code": "ab",
+    "confirm": "x",
+    "custom": "",
+    "email": "not-an-email",
+    "even": 3,
+    "name": "",
+    "qty": 20,
+    "submit": false,
+    "zip": "12a"
+  },
+  "errors": [
+    {
+      "path": "code",
+      "ruleName": "minLength",
+      "message": "Code must have at least 3 characters."
+    },
+    {
+      "path": "confirm",
+      "ruleName": "json",
+      "message": "Must match name"
+    },
+    {
+      "path": "custom",
+      "ruleName": "required",
+      "message": "Please fill this in"
+    },
+    {
+      "path": "email",
+      "ruleName": "email",
+      "message": "Email must be a valid email."
+    },
+    {
+      "path": "even",
+      "ruleName": "custom",
+      "message": "Must be even"
+    },
+    {
+      "path": "name",
+      "ruleName": "required",
+      "message": "Name is required"
+    },
+    {
+      "path": "qty",
+      "ruleName": "max",
+      "message": "Qty cannot be greater than 10."
+    },
+    {
+      "path": "zip",
+      "ruleName": "pattern",
+      "message": "Zip does not match the pattern \\d{6}"
+    }
+  ],
+  "visible": [
+    "code",
+    "confirm",
+    "custom",
+    "email",
+    "even",
+    "name",
+    "qty",
+    "submit",
+    "zip"
+  ]
+}

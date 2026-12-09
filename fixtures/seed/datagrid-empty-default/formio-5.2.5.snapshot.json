@@ -1,0 +1,26 @@
+{
+  "data": {
+    "meta": {
+      "note": ""
+    },
+    "none": [],
+    "people": [
+      {
+        "active": false,
+        "name": ""
+      }
+    ],
+    "submit": false
+  },
+  "errors": [],
+  "visible": [
+    "meta",
+    "meta.note",
+    "none",
+    "people",
+    "people[0].active",
+    "people[0].age",
+    "people[0].name",
+    "submit"
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "description": "multiple: true inputs keep arrays; empty multiple fields get their empty value.",
+  "tags": [
+    "shapes"
+  ]
+}

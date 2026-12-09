@@ -1,0 +1,6 @@
+{
+  "description": "One field failing two rules: does Form.io report one error or both?",
+  "tags": [
+    "validation"
+  ]
+}

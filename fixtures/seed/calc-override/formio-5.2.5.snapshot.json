@@ -1,0 +1,13 @@
+{
+  "data": {
+    "base": 200,
+    "fee": 99,
+    "submit": false
+  },
+  "errors": [],
+  "visible": [
+    "base",
+    "fee",
+    "submit"
+  ]
+}

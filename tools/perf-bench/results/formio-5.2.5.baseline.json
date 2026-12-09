@@ -1,0 +1,87 @@
+{
+  "engine": "formio-5.2.5",
+  "recordedAt": "2026-11-11T12:11:26.511Z",
+  "cpuThrottle": 4,
+  "timeoutMs": 120000,
+  "setupTimeoutMs": 600000,
+  "machine": {
+    "platform": "win32",
+    "release": "10.0.26200",
+    "cpu": "11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz",
+    "cores": 8,
+    "memoryGb": 15
+  },
+  "browser": "chromium (playwright)",
+  "results": [
+    {
+      "id": "render-150",
+      "label": "Initial render, 150 rows × 12 cols, 6 calculated",
+      "rows": 150,
+      "target": "—",
+      "outcome": {
+        "status": "ok",
+        "ms": 19531.400000572205
+      }
+    },
+    {
+      "id": "render-300",
+      "label": "Initial render, 300 rows × 12 cols, 6 calculated",
+      "rows": 300,
+      "target": "—",
+      "outcome": {
+        "status": "ok",
+        "ms": 37734.89999961853
+      }
+    },
+    {
+      "id": "render-1000",
+      "label": "Initial render, 1,000 rows × 12 cols, 6 calculated",
+      "rows": 1000,
+      "target": "< 800 ms",
+      "outcome": {
+        "status": "timeout",
+        "ms": 120000
+      }
+    },
+    {
+      "id": "edit-cell-1000",
+      "label": "Edit one cell, column-sum footer updates (1,000 rows)",
+      "rows": 1000,
+      "target": "< 50 ms",
+      "outcome": {
+        "status": "ok",
+        "ms": 17586.5
+      }
+    },
+    {
+      "id": "bulk-roe-600",
+      "label": "Bulk update 600 rows (ROE case)",
+      "rows": 600,
+      "target": "< 150 ms",
+      "outcome": {
+        "status": "ok",
+        "ms": 7874.699999809265
+      }
+    },
+    {
+      "id": "filter-5000",
+      "label": "Filter 5,000 rows by text",
+      "rows": 5000,
+      "target": "< 100 ms",
+      "outcome": {
+        "status": "not-supported",
+        "reason": "Stock Form.io datagrid has no filter."
+      }
+    },
+    {
+      "id": "memory-5000",
+      "label": "Memory, 5,000 rows",
+      "rows": 5000,
+      "target": "< 150 MB",
+      "outcome": {
+        "status": "not-supported",
+        "reason": "Not measured for stock Form.io: 5,000 rows does not finish rendering (see render curve)."
+      }
+    }
+  ]
+}

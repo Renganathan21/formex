@@ -1,0 +1,13 @@
+{
+  "description": "Datagrid: row calc reads row, total reads data; edit a row.",
+  "tags": [
+    "calc",
+    "datagrid"
+  ],
+  "edits": [
+    {
+      "path": "lines[1].qty",
+      "value": 10
+    }
+  ]
+}

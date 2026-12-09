@@ -1,0 +1,18 @@
+{
+  "data": {
+    "agree": true,
+    "channels": {
+      "email": true,
+      "sms": false
+    },
+    "plan": "pro",
+    "state": "TN",
+    "states": [
+      "KL",
+      "TN"
+    ],
+    "survey": {
+      "speed": "good"
+    }
+  }
+}

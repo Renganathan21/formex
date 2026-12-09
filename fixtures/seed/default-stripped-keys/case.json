@@ -1,0 +1,7 @@
+{
+  "description": "Form.io-saved schema with default keys stripped; the loader must re-fill defaults (spec section 4).",
+  "tags": [
+    "defaults",
+    "schema"
+  ]
+}

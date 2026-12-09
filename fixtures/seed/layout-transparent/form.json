@@ -1,0 +1,150 @@
+{
+  "components": [
+    {
+      "type": "panel",
+      "key": "p1",
+      "title": "Panel",
+      "input": false,
+      "components": [
+        {
+          "type": "columns",
+          "key": "cols",
+          "input": false,
+          "columns": [
+            {
+              "width": 6,
+              "components": [
+                {
+                  "type": "textfield",
+                  "key": "first",
+                  "label": "First",
+                  "input": true
+                }
+              ]
+            },
+            {
+              "width": 6,
+              "components": [
+                {
+                  "type": "textfield",
+                  "key": "last",
+                  "label": "Last",
+                  "input": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "fieldset",
+      "key": "fs",
+      "legend": "Fieldset",
+      "input": false,
+      "components": [
+        {
+          "type": "email",
+          "key": "email",
+          "label": "Email",
+          "input": true
+        }
+      ]
+    },
+    {
+      "type": "tabs",
+      "key": "tabs",
+      "input": false,
+      "components": [
+        {
+          "key": "t1",
+          "label": "Tab 1",
+          "components": [
+            {
+              "type": "textfield",
+              "key": "inTab1",
+              "label": "In tab 1",
+              "input": true
+            }
+          ]
+        },
+        {
+          "key": "t2",
+          "label": "Tab 2",
+          "components": [
+            {
+              "type": "textfield",
+              "key": "inTab2",
+              "label": "In tab 2",
+              "input": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "well",
+      "key": "well",
+      "input": false,
+      "components": [
+        {
+          "type": "textfield",
+          "key": "inWell",
+          "label": "In well",
+          "input": true
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "key": "tbl",
+      "input": false,
+      "numRows": 1,
+      "numCols": 2,
+      "rows": [
+        [
+          {
+            "components": [
+              {
+                "type": "textfield",
+                "key": "cellA",
+                "label": "Cell A",
+                "input": true
+              }
+            ]
+          },
+          {
+            "components": [
+              {
+                "type": "textfield",
+                "key": "cellB",
+                "label": "Cell B",
+                "input": true
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "htmlelement",
+      "key": "html",
+      "tag": "p",
+      "content": "Hello {{ data.first }}",
+      "input": false
+    },
+    {
+      "type": "content",
+      "key": "content",
+      "html": "<p>Static</p>",
+      "input": false
+    },
+    {
+      "type": "button",
+      "key": "submit",
+      "label": "Submit",
+      "action": "submit",
+      "input": true
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "data": {
+    "a": 10,
+    "b": 3,
+    "submit": false,
+    "sum": 13
+  },
+  "errors": [],
+  "visible": [
+    "a",
+    "b",
+    "submit",
+    "sum"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "data": {
+    "amount": 500,
+    "fee": 50,
+    "status": "draft",
+    "submit": false
+  },
+  "errors": [],
+  "visible": [
+    "amount",
+    "fee",
+    "status",
+    "submit"
+  ]
+}

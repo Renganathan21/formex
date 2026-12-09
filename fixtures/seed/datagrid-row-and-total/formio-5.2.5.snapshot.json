@@ -1,0 +1,38 @@
+{
+  "data": {
+    "lines": [
+      {
+        "amount": 10,
+        "price": 10,
+        "qty": 1
+      },
+      {
+        "amount": 200,
+        "price": 20,
+        "qty": 10
+      },
+      {
+        "amount": 90,
+        "price": 30,
+        "qty": 3
+      }
+    ],
+    "submit": false,
+    "total": 300
+  },
+  "errors": [],
+  "visible": [
+    "lines",
+    "lines[0].amount",
+    "lines[0].price",
+    "lines[0].qty",
+    "lines[1].amount",
+    "lines[1].price",
+    "lines[1].qty",
+    "lines[2].amount",
+    "lines[2].price",
+    "lines[2].qty",
+    "submit",
+    "total"
+  ]
+}

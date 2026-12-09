@@ -1,0 +1,41 @@
+{
+  "name": "@formx/forms-core",
+  "version": "0.1.0",
+  "description": "Headless core: schema loader, data model, evaluator and change engine. No React import; runs in the browser, a Web Worker or Node.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./grid": {
+      "types": "./dist/grid.d.ts",
+      "import": "./dist/grid.js"
+    },
+    "./code": {
+      "types": "./dist/code.d.ts",
+      "import": "./dist/code.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "lodash": "^4.17.21",
+    "moment": "^2.30.1"
+  },
+  "devDependencies": {
+    "@types/lodash": "^4.17.0",
+    "json-logic-js": "2.0.5",
+    "@types/json-logic-js": "^2.0.8"
+  }
+}

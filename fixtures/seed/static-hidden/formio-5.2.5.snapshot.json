@@ -1,0 +1,14 @@
+{
+  "data": {
+    "computed": 3,
+    "secret": "abc",
+    "shown": "y",
+    "submit": false
+  },
+  "errors": [],
+  "visible": [
+    "computed",
+    "shown",
+    "submit"
+  ]
+}

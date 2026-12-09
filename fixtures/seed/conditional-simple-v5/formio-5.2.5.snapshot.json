@@ -1,0 +1,15 @@
+{
+  "data": {
+    "amount": 5000,
+    "country": "IN",
+    "gstin": "",
+    "submit": false
+  },
+  "errors": [],
+  "visible": [
+    "amount",
+    "country",
+    "gstin",
+    "submit"
+  ]
+}

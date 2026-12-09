@@ -1,0 +1,45 @@
+{
+  "components": [
+    {
+      "type": "textfield",
+      "key": "country",
+      "label": "Country",
+      "input": true
+    },
+    {
+      "type": "number",
+      "key": "amount",
+      "label": "Amount",
+      "input": true
+    },
+    {
+      "type": "textfield",
+      "key": "gstin",
+      "label": "GSTIN",
+      "input": true,
+      "conditional": {
+        "show": true,
+        "conjunction": "all",
+        "conditions": [
+          {
+            "component": "country",
+            "operator": "isEqual",
+            "value": "IN"
+          },
+          {
+            "component": "amount",
+            "operator": "greaterThan",
+            "value": 1000
+          }
+        ]
+      }
+    },
+    {
+      "type": "button",
+      "key": "submit",
+      "label": "Submit",
+      "action": "submit",
+      "input": true
+    }
+  ]
+}

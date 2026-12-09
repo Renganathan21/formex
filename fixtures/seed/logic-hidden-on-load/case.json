@@ -1,0 +1,7 @@
+{
+  "description": "A logic hidden action that is true on load, with no edits: is the value cleared?",
+  "tags": [
+    "logic",
+    "clearOnHide"
+  ]
+}

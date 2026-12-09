@@ -1,0 +1,34 @@
+{
+  "components": [
+    {
+      "type": "textfield",
+      "key": "code",
+      "label": "Code",
+      "input": true,
+      "validate": {
+        "minLength": 3,
+        "pattern": "\\d+"
+      }
+    },
+    {
+      "type": "textfield",
+      "key": "tag",
+      "label": "Tag",
+      "input": true,
+      "errorLabel": "Tag label",
+      "errors": {
+        "maxLength": "{{field}} is too long (max {{length}})"
+      },
+      "validate": {
+        "maxLength": 2
+      }
+    },
+    {
+      "type": "button",
+      "key": "submit",
+      "label": "Submit",
+      "action": "submit",
+      "input": true
+    }
+  ]
+}

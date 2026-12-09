@@ -1,0 +1,10 @@
+{
+  "data": {
+    "code": "ab",
+    "zip": "12a",
+    "qty": 20,
+    "email": "not-an-email",
+    "even": 3,
+    "confirm": "x"
+  }
+}

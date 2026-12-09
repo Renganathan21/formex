@@ -1,0 +1,66 @@
+{
+  "components": [
+    {
+      "type": "datagrid",
+      "key": "people",
+      "label": "People",
+      "input": true,
+      "components": [
+        {
+          "type": "textfield",
+          "key": "name",
+          "label": "Name",
+          "input": true
+        },
+        {
+          "type": "number",
+          "key": "age",
+          "label": "Age",
+          "input": true
+        },
+        {
+          "type": "checkbox",
+          "key": "active",
+          "label": "Active",
+          "input": true
+        }
+      ]
+    },
+    {
+      "type": "datagrid",
+      "key": "none",
+      "label": "None",
+      "input": true,
+      "initEmpty": true,
+      "components": [
+        {
+          "type": "textfield",
+          "key": "x",
+          "label": "X",
+          "input": true
+        }
+      ]
+    },
+    {
+      "type": "container",
+      "key": "meta",
+      "label": "Meta",
+      "input": true,
+      "components": [
+        {
+          "type": "textfield",
+          "key": "note",
+          "label": "Note",
+          "input": true
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "key": "submit",
+      "label": "Submit",
+      "action": "submit",
+      "input": true
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "components": [
+    {
+      "type": "checkbox",
+      "key": "hasDiscount",
+      "label": "Has discount",
+      "input": true
+    },
+    {
+      "type": "number",
+      "key": "discount",
+      "label": "Discount",
+      "input": true,
+      "conditional": {
+        "show": true,
+        "when": "hasDiscount",
+        "eq": "true"
+      }
+    },
+    {
+      "type": "number",
+      "key": "net",
+      "label": "Net",
+      "input": true,
+      "calculateValue": "value = 100 - (data.discount || 0);"
+    },
+    {
+      "type": "button",
+      "key": "submit",
+      "label": "Submit",
+      "action": "submit",
+      "input": true
+    }
+  ]
+}

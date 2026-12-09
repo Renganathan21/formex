@@ -1,0 +1,50 @@
+{
+  "data": {
+    "invoice": {
+      "lines": [
+        {
+          "double": 4,
+          "item": {
+            "code": "A",
+            "qty": 2
+          }
+        },
+        {
+          "double": 10,
+          "item": {
+            "code": "",
+            "qty": 5
+          }
+        }
+      ],
+      "ref": ""
+    },
+    "submit": false
+  },
+  "errors": [
+    {
+      "path": "invoice.lines[1].item.code",
+      "ruleName": "required",
+      "message": "Code is required"
+    },
+    {
+      "path": "invoice.ref",
+      "ruleName": "required",
+      "message": "Ref is required"
+    }
+  ],
+  "visible": [
+    "invoice",
+    "invoice.lines",
+    "invoice.lines[0].double",
+    "invoice.lines[0].item",
+    "invoice.lines[0].item.code",
+    "invoice.lines[0].item.qty",
+    "invoice.lines[1].double",
+    "invoice.lines[1].item",
+    "invoice.lines[1].item.code",
+    "invoice.lines[1].item.qty",
+    "invoice.ref",
+    "submit"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "data": {
+    "invoice": {
+      "lines": [
+        {
+          "item": {
+            "code": "A",
+            "qty": 2
+          }
+        },
+        {
+          "item": {
+            "qty": 5
+          }
+        }
+      ]
+    }
+  }
+}

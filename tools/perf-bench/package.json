@@ -1,0 +1,27 @@
+{
+  "name": "@formx/perf-bench",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Section 13 performance budgets, measured in Chromium with a 4x CPU throttle: the stock Form.io baseline (phase 0) and FormX against the budgets (phase 3).",
+  "type": "module",
+  "scripts": {
+    "bench": "tsx src/bench.ts",
+    "bench:formx": "tsx src/formx.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@formio/js": "5.2.5",
+    "playwright": "^1.65.0",
+    "@formx/forms-core": "workspace:*",
+    "@formx/forms-grid": "workspace:*",
+    "@formx/forms-react": "workspace:*",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "tsx": "^4.20.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "esbuild": "0.28.2"
+  }
+}

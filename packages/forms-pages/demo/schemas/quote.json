@@ -1,0 +1,1063 @@
+{
+  "title": "Compare quotes",
+  "name": "quote",
+  "display": "form",
+  "formx": {
+    "theme": {
+      "primary": "#0f6b5c",
+      "radius": "large",
+      "density": "comfortable",
+      "font": "\"Plus Jakarta Sans\", ui-sans-serif, system-ui, sans-serif"
+    },
+    "css": ".vc-intro { padding-top: 6px; }\n.vc-intro h1 { margin: 6px 0 14px; font-size: clamp(30px, 4.2vw, 46px); line-height: 1.08; letter-spacing: -.03em; font-weight: 800; text-wrap: balance; }\n.vc-intro .lead { margin: 0 0 24px; color: var(--v-color-muted); font-size: 16.5px; max-width: 44ch; }\n.vc-intro ul { display: grid; gap: 12px; margin: 26px 0 0; padding: 0; list-style: none; }\n.vc-intro li { display: flex; gap: 10px; align-items: flex-start; color: var(--v-color-muted); font-size: 14px; }\n.vc-intro li svg { flex: none; width: 20px; height: 20px; margin-top: 1px; color: var(--v-color-primary); }\n.vc-intro li b { color: var(--v-color-text); }\n.vc-details.vf-panel { border: 1px solid var(--v-color-border); border-radius: 20px; box-shadow: 0 10px 30px rgba(18, 32, 29, .10), 0 2px 6px rgba(18, 32, 29, .06); }\n.vc-details > .vf-panel-header { background: transparent; border: 0; padding: 22px 24px 0; }\n.vc-details .vf-panel-title { font-size: 18px; }\n.vc-details > .vf-panel-body { padding: 14px 24px 22px; }\n.vc-fetch .vf-btn { width: 100%; min-height: 48px; border-radius: 999px; font-size: 15px; font-weight: 700; box-shadow: 0 8px 20px color-mix(in srgb, var(--v-color-primary) 25%, transparent); }\n.vc-buy .vf-btn { width: 100%; border-radius: 999px; font-weight: 700; }\n@media (max-width: 900px) { .vc-hero > .vf-column { grid-column: 1 / -1 !important; } }",
+    "features": {
+      "form": {
+        "toasts": true
+      }
+    }
+  },
+  "components": [
+    {
+      "type": "columns",
+      "key": "hero",
+      "input": false,
+      "customClass": "vc-hero",
+      "columns": [
+        {
+          "width": 5,
+          "size": "md",
+          "components": [
+            {
+              "type": "htmlelement",
+              "key": "intro",
+              "input": false,
+              "tag": "div",
+              "content": "<div class=\"vc-intro\">\n  <h1>Compare insurance quotes in under a minute</h1>\n  <p class=\"lead\">Tell us a little about what you want covered. We ask eight insurers at once and line their plans up side by side, so the differences are plain to see.</p>\n  <ul>\n    <li><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M13 3 5 13.5h6L10.5 21 19 10h-6z\"/></svg><span><b>Quotes in seconds.</b> Prices come straight from each insurer, VAT shown.</span></li>\n    <li><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 4v16M16 4v16M4 8h4M16 16h4\"/></svg><span><b>Compare any combination.</b> Put up to four plans side by side, or two at a time.</span></li>\n    <li><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6z\"/><path d=\"m8.8 12 2.3 2.3 4.3-4.6\"/></svg><span><b>Claim records shown.</b> See how many claims each insurer actually settled.</span></li>\n  </ul>\n</div>"
+            }
+          ]
+        },
+        {
+          "width": 7,
+          "size": "md",
+          "components": [
+            {
+              "type": "panel",
+              "key": "details",
+              "title": "Your details",
+              "input": false,
+              "customClass": "vc-details",
+              "components": [
+                {
+                  "type": "formxChoiceCards",
+                  "key": "product",
+                  "label": "Type of cover",
+                  "input": true,
+                  "defaultValue": "car",
+                  "values": [
+                    {
+                      "label": "Car",
+                      "value": "car",
+                      "description": "Comprehensive and third party",
+                      "icon": "car"
+                    },
+                    {
+                      "label": "Health",
+                      "value": "health",
+                      "description": "You and your family",
+                      "icon": "health"
+                    },
+                    {
+                      "label": "Term life",
+                      "value": "term",
+                      "description": "Pure protection",
+                      "icon": "life"
+                    },
+                    {
+                      "label": "Travel",
+                      "value": "travel",
+                      "description": "Medical cover abroad",
+                      "icon": "travel"
+                    }
+                  ],
+                  "validate": {
+                    "required": true
+                  }
+                },
+                {
+                  "type": "columns",
+                  "key": "carA",
+                  "input": false,
+                  "conditional": {
+                    "show": true,
+                    "when": "product",
+                    "eq": "car"
+                  },
+                  "columns": [
+                    {
+                      "width": 6,
+                      "size": "sm",
+                      "components": [
+                        {
+                          "type": "select",
+                          "key": "carMake",
+                          "label": "Make and model",
+                          "input": true,
+                          "widget": "html5",
+                          "dataSrc": "values",
+                          "data": {
+                            "values": [
+                              {
+                                "label": "Toyota Land Cruiser",
+                                "value": "Toyota Land Cruiser"
+                              },
+                              {
+                                "label": "Nissan Patrol",
+                                "value": "Nissan Patrol"
+                              },
+                              {
+                                "label": "Toyota Camry",
+                                "value": "Toyota Camry"
+                              },
+                              {
+                                "label": "Kia Sportage",
+                                "value": "Kia Sportage"
+                              },
+                              {
+                                "label": "Mitsubishi Pajero",
+                                "value": "Mitsubishi Pajero"
+                              },
+                              {
+                                "label": "Tesla Model 3",
+                                "value": "Tesla Model 3"
+                              }
+                            ]
+                          },
+                          "validate": {
+                            "required": true
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "width": 6,
+                      "size": "sm",
+                      "components": [
+                        {
+                          "type": "number",
+                          "key": "carYear",
+                          "label": "Year of manufacture",
+                          "input": true,
+                          "defaultValue": 2022,
+                          "validate": {
+                            "required": true,
+                            "min": 2010,
+                            "max": 2026
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "columns",
+                  "key": "carB",
+                  "input": false,
+                  "conditional": {
+                    "show": true,
+                    "when": "product",
+                    "eq": "car"
+                  },
+                  "columns": [
+                    {
+                      "width": 6,
+                      "size": "sm",
+                      "components": [
+                        {
+                          "type": "currency",
+                          "key": "carValue",
+                          "label": "Car value",
+                          "input": true,
+                          "currency": "AED",
+                          "defaultValue": 85000,
+                          "validate": {
+                            "required": true,
+                            "min": 10000
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "width": 6,
+                      "size": "sm",
+                      "components": [
+                        {
+                          "type": "select",
+                          "key": "carEmirate",
+                          "label": "Emirate of registration",
+                          "input": true,
+                          "widget": "html5",
+                          "dataSrc": "values",
+                          "data": {
+                            "values": [
+                              {
+                                "label": "Dubai",
+                                "value": "Dubai"
+                              },
+                              {
+                                "label": "Abu Dhabi",
+                                "value": "Abu Dhabi"
+                              },
+                              {
+                                "label": "Sharjah",
+                                "value": "Sharjah"
+                              },
+                              {
+                                "label": "Ajman",
+                                "value": "Ajman"
+                              },
+                              {
+                                "label": "Ras Al Khaimah",
+                                "value": "Ras Al Khaimah"
+                              },
+                              {
+                                "label": "Fujairah",
+                                "value": "Fujairah"
+                              }
+                            ]
+                          },
+                          "validate": {
+                            "required": true
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "radio",
+                  "key": "priorClaim",
+                  "label": "Any claim in the last 12 months?",
+                  "input": true,
+                  "inline": true,
+                  "values": [
+                    {
+                      "label": "No",
+                      "value": "no"
+                    },
+                    {
+                      "label": "Yes",
+                      "value": "yes"
+                    }
+                  ],
+                  "defaultValue": "no",
+                  "conditional": {
+                    "show": true,
+                    "when": "product",
+                    "eq": "car"
+                  }
+                },
+                {
+                  "type": "selectboxes",
+                  "key": "members",
+                  "label": "Who should be covered?",
+                  "input": true,
+                  "inline": true,
+                  "values": [
+                    {
+                      "label": "Self",
+                      "value": "self"
+                    },
+                    {
+                      "label": "Spouse",
+                      "value": "spouse"
+                    },
+                    {
+                      "label": "Children",
+                      "value": "children"
+                    },
+                    {
+                      "label": "Parents",
+                      "value": "parents"
+                    }
+                  ],
+                  "defaultValue": {
+                    "self": true
+                  },
+                  "conditional": {
+                    "show": true,
+                    "when": "product",
+                    "eq": "health"
+                  }
+                },
+                {
+                  "type": "columns",
+                  "key": "healthA",
+                  "input": false,
+                  "conditional": {
+                    "show": true,
+                    "when": "product",
+                    "eq": "health"
+                  },
+                  "columns": [
+                    {
+                      "width": 6,
+                      "size": "sm",
+                      "components": [
+                        {
+                          "type": "number",
+                          "key": "eldestAge",
+                          "label": "Age of the eldest member",
+                          "input": true,
+                          "validate": {
+                            "required": true,
+                            "min": 18,
+                            "max": 85
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "width": 6,
+                      "size": "sm",
+                      "components": [
+                        {
+                          "type": "select",
+                          "key": "healthEmirate",
+                          "label": "Emirate of residence",
+                          "input": true,
+                          "widget": "html5",
+                          "dataSrc": "values",
+                          "data": {
+                            "values": [
+                              {
+                                "label": "Dubai",
+                                "value": "Dubai"
+                              },
+                              {
+                                "label": "Abu Dhabi",
+                                "value": "Abu Dhabi"
+                              },
+                              {
+                                "label": "Sharjah",
+                                "value": "Sharjah"
+                              },
+                              {
+                                "label": "Ajman",
+                                "value": "Ajman"
+                              },
+                              {
+                                "label": "Ras Al Khaimah",
+                                "value": "Ras Al Khaimah"
+                              },
+                              {
+                                "label": "Fujairah",
+                                "value": "Fujairah"
+                              }
+                            ]
+                          },
+                          "validate": {
+                            "required": true
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "radio",
+                  "key": "preExisting",
+                  "label": "Any existing illness (diabetes, blood pressure…)?",
+                  "input": true,
+                  "inline": true,
+                  "values": [
+                    {
+                      "label": "No",
+                      "value": "no"
+                    },
+                    {
+                      "label": "Yes",
+                      "value": "yes"
+                    }
+                  ],
+                  "defaultValue": "no",
+                  "conditional": {
+                    "show": true,
+                    "when": "product",
+                    "eq": "health"
+                  }
+                },
+                {
+                  "type": "columns",
+                  "key": "termA",
+                  "input": false,
+                  "conditional": {
+                    "show": true,
+                    "when": "product",
+                    "eq": "term"
+                  },
+                  "columns": [
+                    {
+                      "width": 6,
+                      "size": "sm",
+                      "components": [
+                        {
+                          "type": "number",
+                          "key": "age",
+                          "label": "Your age",
+                          "input": true,
+                          "validate": {
+                            "required": true,
+                            "min": 18,
+                            "max": 65
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "width": 6,
+                      "size": "sm",
+                      "components": [
+                        {
+                          "type": "select",
+                          "key": "lifeCover",
+                          "label": "Life cover",
+                          "input": true,
+                          "widget": "html5",
+                          "dataSrc": "values",
+                          "data": {
+                            "values": [
+                              {
+                                "label": "AED 500,000",
+                                "value": "500000"
+                              },
+                              {
+                                "label": "AED 1 million",
+                                "value": "1000000"
+                              },
+                              {
+                                "label": "AED 2 million",
+                                "value": "2000000"
+                              },
+                              {
+                                "label": "AED 5 million",
+                                "value": "5000000"
+                              }
+                            ]
+                          },
+                          "defaultValue": "1000000"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "radio",
+                  "key": "smoker",
+                  "label": "Do you smoke?",
+                  "input": true,
+                  "inline": true,
+                  "values": [
+                    {
+                      "label": "No",
+                      "value": "no"
+                    },
+                    {
+                      "label": "Yes",
+                      "value": "yes"
+                    }
+                  ],
+                  "defaultValue": "no",
+                  "conditional": {
+                    "show": true,
+                    "when": "product",
+                    "eq": "term"
+                  }
+                },
+                {
+                  "type": "columns",
+                  "key": "travelA",
+                  "input": false,
+                  "conditional": {
+                    "show": true,
+                    "when": "product",
+                    "eq": "travel"
+                  },
+                  "columns": [
+                    {
+                      "width": 6,
+                      "size": "sm",
+                      "components": [
+                        {
+                          "type": "select",
+                          "key": "region",
+                          "label": "Travelling to",
+                          "input": true,
+                          "widget": "html5",
+                          "dataSrc": "values",
+                          "data": {
+                            "values": [
+                              {
+                                "label": "Asia",
+                                "value": "Asia"
+                              },
+                              {
+                                "label": "Europe (Schengen)",
+                                "value": "Europe"
+                              },
+                              {
+                                "label": "USA & Canada",
+                                "value": "USA & Canada"
+                              },
+                              {
+                                "label": "Worldwide",
+                                "value": "Worldwide"
+                              }
+                            ]
+                          },
+                          "validate": {
+                            "required": true
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "width": 6,
+                      "size": "sm",
+                      "components": [
+                        {
+                          "type": "number",
+                          "key": "travellers",
+                          "label": "Travellers",
+                          "input": true,
+                          "defaultValue": 1,
+                          "validate": {
+                            "required": true,
+                            "min": 1,
+                            "max": 9
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "columns",
+                  "key": "travelB",
+                  "input": false,
+                  "conditional": {
+                    "show": true,
+                    "when": "product",
+                    "eq": "travel"
+                  },
+                  "columns": [
+                    {
+                      "width": 6,
+                      "size": "sm",
+                      "components": [
+                        {
+                          "type": "dateRange",
+                          "key": "trip",
+                          "label": "Trip dates",
+                          "input": true,
+                          "validate": {
+                            "required": true
+                          },
+                          "formx": {
+                            "dateRange": {
+                              "maxDays": 180,
+                              "months": 2
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "width": 6,
+                      "size": "sm",
+                      "components": [
+                        {
+                          "type": "number",
+                          "key": "travellerAge",
+                          "label": "Age of the eldest traveller",
+                          "input": true,
+                          "validate": {
+                            "required": true,
+                            "min": 1,
+                            "max": 85
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "columns",
+                  "key": "contact",
+                  "input": false,
+                  "columns": [
+                    {
+                      "width": 6,
+                      "size": "sm",
+                      "components": [
+                        {
+                          "type": "textfield",
+                          "key": "name",
+                          "label": "Full name",
+                          "input": true,
+                          "validate": {
+                            "required": true
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "width": 6,
+                      "size": "sm",
+                      "components": [
+                        {
+                          "type": "phoneNumber",
+                          "key": "mobile",
+                          "label": "Mobile number",
+                          "input": true,
+                          "formx": {
+                            "mask": "+\\971 99 999 9999"
+                          },
+                          "validate": {
+                            "required": true
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "button",
+                  "key": "fetchQuotes",
+                  "label": "Fetch quotes",
+                  "input": true,
+                  "action": "actions",
+                  "theme": "primary",
+                  "customClass": "vc-fetch",
+                  "formx": {
+                    "actions": [
+                      {
+                        "type": "validate"
+                      },
+                      {
+                        "type": "set",
+                        "path": "page.compare",
+                        "value": []
+                      },
+                      {
+                        "type": "request",
+                        "request": {
+                          "url": "/api/v2/business/application-hook/quote-engine",
+                          "method": "POST",
+                          "send": "all",
+                          "resultPath": "response",
+                          "into": "page.offers",
+                          "loadingKey": "page.loading",
+                          "errorKey": "page.error",
+                          "busyLabel": "Fetching quotes…",
+                          "error": "We couldn't fetch quotes. Please try again."
+                        }
+                      },
+                      {
+                        "type": "scroll",
+                        "to": "results"
+                      },
+                      {
+                        "type": "toast",
+                        "kind": "success",
+                        "message": "{{ page.offers.length }} quotes are ready."
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "formxStack",
+      "key": "results",
+      "input": false,
+      "formx": {
+        "stack": {
+          "direction": "column",
+          "gap": "lg"
+        },
+        "showIf": "{{ page.loading || (page.offers && page.offers.length > 0) || !!page.error }}"
+      },
+      "components": [
+        {
+          "type": "formxStack",
+          "key": "resultsHead",
+          "input": false,
+          "formx": {
+            "stack": {
+              "direction": "row",
+              "justify": "between",
+              "align": "end",
+              "wrap": true,
+              "gap": "md"
+            }
+          },
+          "components": [
+            {
+              "type": "formxStack",
+              "key": "resultsTitles",
+              "input": false,
+              "formx": {
+                "stack": {
+                  "direction": "column",
+                  "gap": "xs"
+                }
+              },
+              "components": [
+                {
+                  "type": "formxText",
+                  "key": "resultsOver",
+                  "input": false,
+                  "formx": {
+                    "text": {
+                      "text": "{{ page.loading ? \"Asking eight insurers…\" : \"Your quotes\" }}",
+                      "variant": "overline"
+                    }
+                  }
+                },
+                {
+                  "type": "formxText",
+                  "key": "resultsTitle",
+                  "input": false,
+                  "formx": {
+                    "text": {
+                      "text": "{{ page.loading ? \"Finding the best prices\" : page.offers.length + \" plans for your \" + (data.product === \"term\" ? \"life cover\" : data.product) }}",
+                      "variant": "title"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "formxText",
+              "key": "resultsHint",
+              "input": false,
+              "formx": {
+                "text": {
+                  "text": "Tap plans to compare them side by side (up to three).",
+                  "variant": "small"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "formxRepeater",
+          "key": "offers",
+          "input": false,
+          "formx": {
+            "list": {
+              "items": "{{ page.offers }}",
+              "key": "planVal",
+              "layout": "grid",
+              "min": 270,
+              "gap": "md",
+              "selection": {
+                "path": "page.compare"
+              },
+              "search": {
+                "fields": "planVal, insurer",
+                "placeholder": "Search plans or insurers"
+              },
+              "sorts": [
+                {
+                  "label": "Price: low to high",
+                  "by": "totalPremium",
+                  "dir": "asc"
+                },
+                {
+                  "label": "Claims settled: high to low",
+                  "by": "csr",
+                  "dir": "desc"
+                },
+                {
+                  "label": "Rating: high to low",
+                  "by": "rating",
+                  "dir": "desc"
+                }
+              ],
+              "filters": [
+                {
+                  "label": "Rated 4.5+",
+                  "if": "{{ item.rating >= 4.5 }}"
+                },
+                {
+                  "label": "Settles 97%+ of claims",
+                  "if": "{{ item.csr >= 97 }}"
+                },
+                {
+                  "label": "Under AED 3,000",
+                  "if": "{{ item.totalPremium < 3000 }}"
+                }
+              ],
+              "loading": "{{ page.loading }}",
+              "skeletons": 6,
+              "empty": "Fill in your details and press Fetch quotes."
+            }
+          },
+          "components": [
+            {
+              "type": "formxCard",
+              "key": "offer",
+              "input": false,
+              "formx": {
+                "card": {
+                  "variant": "raised",
+                  "padding": "md",
+                  "title": "{{ item.planVal }}",
+                  "subtitle": "{{ item.insurer }}",
+                  "icon": "shield",
+                  "tone": "primary",
+                  "badge": "{{ item.totalPremium === Math.min.apply(null, page.offers.map(function (o) { return o.totalPremium; })) ? 'Lowest price' : '' }}",
+                  "selected": "{{ selected }}",
+                  "onClick": [
+                    {
+                      "type": "toggle",
+                      "path": "page.compare",
+                      "value": "{{ item.planVal }}",
+                      "max": 3
+                    }
+                  ]
+                }
+              },
+              "components": [
+                {
+                  "type": "formxStack",
+                  "key": "offerNumbers",
+                  "input": false,
+                  "formx": {
+                    "stack": {
+                      "direction": "row",
+                      "justify": "between",
+                      "align": "end",
+                      "gap": "md"
+                    }
+                  },
+                  "components": [
+                    {
+                      "type": "formxStat",
+                      "key": "offerPrice",
+                      "input": false,
+                      "formx": {
+                        "stat": {
+                          "label": "Total premium",
+                          "value": "{{ item.totalPremium }}",
+                          "format": "currency",
+                          "currency": "AED",
+                          "hint": "incl. {{ item.vat }}",
+                          "size": "lg"
+                        }
+                      }
+                    },
+                    {
+                      "type": "formxStat",
+                      "key": "offerCsr",
+                      "input": false,
+                      "formx": {
+                        "stat": {
+                          "label": "Claims settled",
+                          "value": "{{ item.csr }}",
+                          "suffix": "%",
+                          "size": "sm",
+                          "align": "end"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "formxStack",
+                  "key": "offerBadges",
+                  "input": false,
+                  "formx": {
+                    "stack": {
+                      "direction": "row",
+                      "gap": "xs",
+                      "wrap": true
+                    }
+                  },
+                  "components": [
+                    {
+                      "type": "formxBadge",
+                      "key": "offerRating",
+                      "input": false,
+                      "formx": {
+                        "badge": {
+                          "text": "★ {{ item.rating }}",
+                          "tone": "{{ item.rating >= 4.5 ? \"success\" : \"neutral\" }}"
+                        }
+                      }
+                    },
+                    {
+                      "type": "formxBadge",
+                      "key": "offerNetwork",
+                      "input": false,
+                      "formx": {
+                        "badge": {
+                          "text": "{{ item.network.toLocaleString() }} garages & clinics",
+                          "tone": "info"
+                        }
+                      }
+                    },
+                    {
+                      "type": "formxBadge",
+                      "key": "offerPicked",
+                      "input": false,
+                      "formx": {
+                        "badge": {
+                          "text": "In comparison",
+                          "tone": "primary",
+                          "look": "solid",
+                          "icon": "compare"
+                        },
+                        "showIf": "{{ selected }}"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "button",
+                  "key": "buy",
+                  "label": "Buy this plan",
+                  "input": true,
+                  "action": "actions",
+                  "theme": "primary",
+                  "customClass": "vc-buy",
+                  "formx": {
+                    "actions": [
+                      {
+                        "type": "navigate",
+                        "target": "route",
+                        "url": "/payment-success?ref=PAY-{{ String(item.totalPremium) + index }}&plan={{ encodeURIComponent(item.planVal) }}&insurer={{ encodeURIComponent(item.insurer) }}&amount={{ item.totalPremium }}&name={{ encodeURIComponent(data.name || \"\") }}"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "formxSelectionBar",
+          "key": "compareBar",
+          "input": false,
+          "formx": {
+            "selection": {
+              "path": "page.compare",
+              "text": "{{ page.compare.length }} of 3 selected"
+            }
+          },
+          "components": [
+            {
+              "type": "button",
+              "key": "goCompare",
+              "label": "Compare",
+              "input": true,
+              "action": "actions",
+              "theme": "light",
+              "formx": {
+                "actions": [
+                  {
+                    "type": "scroll",
+                    "to": "comparison"
+                  }
+                ]
+              },
+              "customConditional": "show = page.compare && page.compare.length > 1;"
+            }
+          ]
+        },
+        {
+          "type": "formxCard",
+          "key": "comparison",
+          "input": false,
+          "formx": {
+            "card": {
+              "variant": "outline",
+              "padding": "lg",
+              "title": "Side by side",
+              "subtitle": "The plans you picked, row by row. Switch on “Only differences” to see what really changes.",
+              "icon": "compare"
+            },
+            "showIf": "{{ page.compare && page.compare.length > 1 }}"
+          },
+          "components": [
+            {
+              "type": "formxCompare",
+              "key": "compareTable",
+              "input": false,
+              "formx": {
+                "compare": {
+                  "items": "{{ page.offers }}",
+                  "key": "planVal",
+                  "only": "{{ page.compare }}",
+                  "heading": "{{ item.planVal }}",
+                  "subheading": "{{ item.insurer }}",
+                  "rows": [
+                    {
+                      "group": "Price",
+                      "label": "Total premium (incl. VAT)",
+                      "value": "{{ item.totalPremium }}",
+                      "format": "currency",
+                      "currency": "AED",
+                      "best": "min"
+                    },
+                    {
+                      "group": "Price",
+                      "label": "Before VAT",
+                      "value": "{{ item.grossPremium }}",
+                      "format": "currency",
+                      "currency": "AED"
+                    },
+                    {
+                      "group": "Insurer",
+                      "label": "Claims settled",
+                      "value": "{{ item.csr + \"%\" }}",
+                      "best": "max"
+                    },
+                    {
+                      "group": "Insurer",
+                      "label": "Customer rating",
+                      "value": "{{ item.rating }}",
+                      "best": "max"
+                    }
+                  ],
+                  "fromList": {
+                    "list": "cover_details_1",
+                    "label": "name",
+                    "value": "coverValue",
+                    "group": "coverType"
+                  },
+                  "differences": true,
+                  "pick": {
+                    "label": "Buy",
+                    "steps": [
+                      {
+                        "type": "navigate",
+                        "target": "route",
+                        "url": "/payment-success?ref=PAY-{{ item.totalPremium }}&plan={{ encodeURIComponent(item.planVal) }}&insurer={{ encodeURIComponent(item.insurer) }}&amount={{ item.totalPremium }}&name={{ encodeURIComponent(data.name || \"\") }}"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

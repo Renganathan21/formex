@@ -1,0 +1,24 @@
+{
+  "components": [
+    {
+      "type": "number",
+      "key": "age",
+      "label": "Age",
+      "input": true
+    },
+    {
+      "type": "textfield",
+      "key": "licence",
+      "label": "Licence",
+      "input": true,
+      "customConditional": "show = data.age >= 18;"
+    },
+    {
+      "type": "button",
+      "key": "submit",
+      "label": "Submit",
+      "action": "submit",
+      "input": true
+    }
+  ]
+}

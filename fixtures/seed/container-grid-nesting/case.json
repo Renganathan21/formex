@@ -1,0 +1,7 @@
+{
+  "description": "Container > datagrid > container: data paths and row scope at depth 3.",
+  "tags": [
+    "nesting",
+    "datagrid"
+  ]
+}

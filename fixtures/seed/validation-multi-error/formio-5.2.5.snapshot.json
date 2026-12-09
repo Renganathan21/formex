@@ -1,0 +1,29 @@
+{
+  "data": {
+    "code": "ab",
+    "submit": false,
+    "tag": "abcd"
+  },
+  "errors": [
+    {
+      "path": "code",
+      "ruleName": "minLength",
+      "message": "Code must have at least 3 characters."
+    },
+    {
+      "path": "code",
+      "ruleName": "pattern",
+      "message": "Code does not match the pattern \\d+"
+    },
+    {
+      "path": "tag",
+      "ruleName": "maxLength",
+      "message": "Tag label is too long (max 2)"
+    }
+  ],
+  "visible": [
+    "code",
+    "submit",
+    "tag"
+  ]
+}

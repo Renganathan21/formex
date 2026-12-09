@@ -1,0 +1,13 @@
+{
+  "description": "Legacy show/when/eq conditional; hiding clears the value and a dependent calc recalculates in the same cycle.",
+  "tags": [
+    "conditional",
+    "clearOnHide"
+  ],
+  "edits": [
+    {
+      "path": "hasDiscount",
+      "value": false
+    }
+  ]
+}

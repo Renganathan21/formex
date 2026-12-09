@@ -1,0 +1,12 @@
+{
+  "description": "Advanced logic: JS trigger sets a value; JSON trigger hides a field; an edit flips both.",
+  "tags": [
+    "logic"
+  ],
+  "edits": [
+    {
+      "path": "status",
+      "value": "draft"
+    }
+  ]
+}

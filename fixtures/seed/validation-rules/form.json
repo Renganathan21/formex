@@ -1,0 +1,98 @@
+{
+  "components": [
+    {
+      "type": "textfield",
+      "key": "name",
+      "label": "Name",
+      "input": true,
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "type": "textfield",
+      "key": "code",
+      "label": "Code",
+      "input": true,
+      "validate": {
+        "minLength": 3,
+        "maxLength": 5
+      }
+    },
+    {
+      "type": "textfield",
+      "key": "zip",
+      "label": "Zip",
+      "input": true,
+      "validate": {
+        "pattern": "\\d{6}"
+      }
+    },
+    {
+      "type": "number",
+      "key": "qty",
+      "label": "Qty",
+      "input": true,
+      "validate": {
+        "min": 1,
+        "max": 10
+      }
+    },
+    {
+      "type": "email",
+      "key": "email",
+      "label": "Email",
+      "input": true
+    },
+    {
+      "type": "number",
+      "key": "even",
+      "label": "Even",
+      "input": true,
+      "validate": {
+        "custom": "valid = (input % 2 === 0) ? true : \"Must be even\";"
+      }
+    },
+    {
+      "type": "textfield",
+      "key": "confirm",
+      "label": "Confirm",
+      "input": true,
+      "validate": {
+        "json": {
+          "if": [
+            {
+              "===": [
+                {
+                  "var": "data.confirm"
+                },
+                {
+                  "var": "data.name"
+                }
+              ]
+            },
+            true,
+            "Must match name"
+          ]
+        }
+      }
+    },
+    {
+      "type": "textfield",
+      "key": "custom",
+      "label": "Custom message",
+      "input": true,
+      "validate": {
+        "required": true,
+        "customMessage": "Please fill this in"
+      }
+    },
+    {
+      "type": "button",
+      "key": "submit",
+      "label": "Submit",
+      "action": "submit",
+      "input": true
+    }
+  ]
+}

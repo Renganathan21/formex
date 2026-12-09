@@ -1,0 +1,6 @@
+{
+  "engine only (@formx/forms-core)": 31500,
+  "renderer (<Form>)": 76300,
+  "renderer + Data Sheet": 105500,
+  "builder (<FormBuilder>)": 100400
+}

@@ -1,0 +1,15 @@
+{
+  "data": {
+    "currency": "INR",
+    "label": "GST INR",
+    "rate": 18,
+    "submit": false
+  },
+  "errors": [],
+  "visible": [
+    "currency",
+    "label",
+    "rate",
+    "submit"
+  ]
+}

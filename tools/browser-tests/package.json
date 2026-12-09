@@ -1,0 +1,27 @@
+{
+  "name": "@formx/browser-tests",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Phase 2 gate in a real browser (Chromium): seed schemas diff clean against the Form.io goldens, axe accessibility checks and visual snapshots for every registered component.",
+  "type": "module",
+  "scripts": {
+    "test:browser": "playwright test",
+    "test:browser:update": "playwright test --update-snapshots",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.10.1",
+    "@playwright/test": "1.65.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@formx/forms-builder": "workspace:*",
+    "@formx/forms-core": "workspace:*",
+    "@formx/forms-grid": "workspace:*",
+    "@formx/forms-intelicreator": "workspace:*",
+    "@formx/forms-pages": "workspace:*",
+    "@formx/forms-react": "workspace:*",
+    "esbuild": "0.28.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}

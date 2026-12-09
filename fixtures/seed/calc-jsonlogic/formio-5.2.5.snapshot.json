@@ -1,0 +1,15 @@
+{
+  "data": {
+    "price": 5,
+    "qty": 4,
+    "submit": false,
+    "total": 20
+  },
+  "errors": [],
+  "visible": [
+    "price",
+    "qty",
+    "submit",
+    "total"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "data": {
+    "status": "closed",
+    "submit": false
+  },
+  "errors": [],
+  "visible": [
+    "status",
+    "submit"
+  ]
+}

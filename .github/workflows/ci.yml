@@ -1,0 +1,112 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      perf:
+        description: Also run the section 13 perf bench (slow; stock Form.io takes minutes)
+        type: boolean
+        default: false
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Lint, typecheck, build, test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm build
+      # Includes the phase 0 gate: Form.io 5.2.5 must reproduce every recorded golden.
+      - run: pnpm test
+      - name: Compatibility report (Form.io vs golden, FormX vs Form.io)
+        run: pnpm harness
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: compat-report
+          path: tools/compat-harness/reports/latest.json
+
+  # Spec section 7: the suite runs on React 18.3 (supported), the latest React 19, react@next and
+  # react@canary so breaking changes show before a new major ships. Canary failures do not block.
+  # Every version but 19 is installed outside the workspace and swapped in by tools/react18/alias.mjs.
+  react-matrix:
+    name: React ${{ matrix.react }}
+    runs-on: ubuntu-latest
+    continue-on-error: ${{ matrix.react == 'canary' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        react: ['18', '19', next, canary]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
+      - name: Install react@${{ matrix.react }} beside the workspace
+        if: matrix.react == 'next' || matrix.react == 'canary'
+        run: |
+          mkdir -p "$RUNNER_TEMP/react" && cd "$RUNNER_TEMP/react"
+          echo '{"private":true}' > package.json
+          npm install --no-audit --no-fund react@${{ matrix.react }} react-dom@${{ matrix.react }}
+          echo "FORMX_REACT_DIR=$RUNNER_TEMP/react" >> "$GITHUB_ENV"
+      - name: Use React 18.3
+        if: matrix.react == '18'
+        run: echo "FORMX_REACT=18" >> "$GITHUB_ENV"
+      - run: pnpm build
+      - run: pnpm --filter "./packages/**" test
+
+  # Phase 2 gate in a real browser: seed schemas against the Form.io goldens, axe on every
+  # component, visual snapshots. The baselines are recorded on Windows, so it runs there.
+  browser:
+    name: Browser (Chromium)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @formx/browser-tests exec playwright install chromium
+      - run: pnpm test:browser
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: browser-report
+          path: |
+            tools/browser-tests/playwright-report/
+            tools/browser-tests/test-results/
+
+  perf:
+    name: Perf bench (section 13)
+    if: github.event_name == 'workflow_dispatch' && inputs.perf
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @formx/perf-bench exec playwright install --with-deps chromium
+      - run: pnpm perf
+      - uses: actions/upload-artifact@v4
+        with:
+          name: perf-results
+          path: tools/perf-bench/results/

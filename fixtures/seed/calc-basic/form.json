@@ -1,0 +1,30 @@
+{
+  "components": [
+    {
+      "type": "number",
+      "key": "a",
+      "label": "A",
+      "input": true
+    },
+    {
+      "type": "number",
+      "key": "b",
+      "label": "B",
+      "input": true
+    },
+    {
+      "type": "number",
+      "key": "sum",
+      "label": "Sum",
+      "input": true,
+      "calculateValue": "value = (data.a || 0) + (data.b || 0);"
+    },
+    {
+      "type": "button",
+      "key": "submit",
+      "label": "Submit",
+      "action": "submit",
+      "input": true
+    }
+  ]
+}

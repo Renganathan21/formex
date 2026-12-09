@@ -1,0 +1,11 @@
+{
+  "data": {
+    "age": 15,
+    "submit": false
+  },
+  "errors": [],
+  "visible": [
+    "age",
+    "submit"
+  ]
+}

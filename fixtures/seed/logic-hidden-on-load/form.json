@@ -1,0 +1,65 @@
+{
+  "components": [
+    {
+      "type": "textfield",
+      "key": "status",
+      "label": "Status",
+      "input": true
+    },
+    {
+      "type": "textfield",
+      "key": "note",
+      "label": "Note",
+      "input": true,
+      "logic": [
+        {
+          "name": "Hide when closed",
+          "trigger": {
+            "type": "simple",
+            "simple": {
+              "show": true,
+              "conjunction": "all",
+              "conditions": [
+                {
+                  "component": "status",
+                  "operator": "isEqual",
+                  "value": "closed"
+                }
+              ]
+            }
+          },
+          "actions": [
+            {
+              "name": "hide",
+              "type": "property",
+              "property": {
+                "label": "Hidden",
+                "value": "hidden",
+                "type": "boolean"
+              },
+              "state": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "textfield",
+      "key": "reason",
+      "label": "Reason",
+      "input": true,
+      "conditional": {
+        "show": false,
+        "when": "status",
+        "eq": "closed"
+      }
+    },
+    {
+      "type": "button",
+      "key": "submit",
+      "label": "Submit",
+      "action": "submit",
+      "input": true
+    }
+  ]
+}

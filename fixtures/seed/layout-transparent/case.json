@@ -1,0 +1,6 @@
+{
+  "description": "Panel, columns, fieldset, tabs, well and table write no data; children write to the parent scope.",
+  "tags": [
+    "layout"
+  ]
+}

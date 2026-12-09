@@ -1,0 +1,22 @@
+node_modules/
+dist/
+coverage/
+.turbo/
+*.log
+.DS_Store
+test-results/
+playwright-report/
+tools/compat-harness/reports/
+# Single-scenario runs are scratch; the full baseline file is committed.
+tools/perf-bench/results/*.json
+!tools/perf-bench/results/*.baseline.json
+!tools/perf-bench/results/formx-*.json
+tools/perf-bench/.out/
+# Real (non-anonymised) schemas must never be committed
+fixtures/private/
+
+# Data Sheet browser demo bundle (built with esbuild from demo/demo.tsx)
+packages/*/demo/*.js
+.playwright-mcp/
+# Browser test page bundle (tools/browser-tests/build.mjs)
+tools/browser-tests/.out/

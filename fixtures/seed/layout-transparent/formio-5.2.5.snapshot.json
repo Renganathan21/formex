@@ -1,0 +1,33 @@
+{
+  "data": {
+    "cellA": "",
+    "cellB": "y",
+    "email": "ada@example.com",
+    "first": "Ada",
+    "inTab1": "",
+    "inTab2": "x",
+    "inWell": "",
+    "last": "Lovelace",
+    "submit": false
+  },
+  "errors": [],
+  "visible": [
+    "cellA",
+    "cellB",
+    "email",
+    "first",
+    "inTab1",
+    "inTab2",
+    "inWell",
+    "last",
+    "layout:content",
+    "layout:fs",
+    "layout:html",
+    "layout:p1",
+    "layout:p1.cols",
+    "layout:tabs",
+    "layout:tbl",
+    "layout:well",
+    "submit"
+  ]
+}

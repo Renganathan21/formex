@@ -1,0 +1,39 @@
+{
+  "components": [
+    {
+      "type": "textfield",
+      "key": "currency",
+      "label": "Currency",
+      "input": true,
+      "defaultValue": "INR"
+    },
+    {
+      "type": "number",
+      "key": "rate",
+      "label": "Rate",
+      "input": true,
+      "customDefaultValue": "value = 18;"
+    },
+    {
+      "type": "textfield",
+      "key": "label",
+      "label": "Label",
+      "input": true,
+      "customDefaultValue": {
+        "cat": [
+          "GST ",
+          {
+            "var": "data.currency"
+          }
+        ]
+      }
+    },
+    {
+      "type": "button",
+      "key": "submit",
+      "label": "Submit",
+      "action": "submit",
+      "input": true
+    }
+  ]
+}

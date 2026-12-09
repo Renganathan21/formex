@@ -1,0 +1,12 @@
+{
+  "description": "JS calculateValue on root data; recalculates after an edit.",
+  "tags": [
+    "calc"
+  ],
+  "edits": [
+    {
+      "path": "a",
+      "value": 10
+    }
+  ]
+}

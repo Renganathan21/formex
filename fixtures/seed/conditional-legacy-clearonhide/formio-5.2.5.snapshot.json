@@ -1,0 +1,13 @@
+{
+  "data": {
+    "hasDiscount": false,
+    "net": 100,
+    "submit": false
+  },
+  "errors": [],
+  "visible": [
+    "hasDiscount",
+    "net",
+    "submit"
+  ]
+}

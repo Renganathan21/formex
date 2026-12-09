@@ -1,0 +1,31 @@
+{
+  "components": [
+    {
+      "type": "textfield",
+      "key": "secret",
+      "label": "Secret",
+      "input": true,
+      "hidden": true
+    },
+    {
+      "type": "hidden",
+      "key": "computed",
+      "label": "Computed",
+      "input": true,
+      "calculateValue": "value = (data.secret || \"\").length;"
+    },
+    {
+      "type": "textfield",
+      "key": "shown",
+      "label": "Shown",
+      "input": true
+    },
+    {
+      "type": "button",
+      "key": "submit",
+      "label": "Submit",
+      "action": "submit",
+      "input": true
+    }
+  ]
+}

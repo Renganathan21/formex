@@ -1,0 +1,12 @@
+{
+  "description": "customConditional (JS show =) hides a field.",
+  "tags": [
+    "conditional"
+  ],
+  "edits": [
+    {
+      "path": "age",
+      "value": 15
+    }
+  ]
+}

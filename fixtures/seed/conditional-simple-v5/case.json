@@ -1,0 +1,12 @@
+{
+  "description": "Form.io 5 simple conditional with conjunction \"all\" and two conditions.",
+  "tags": [
+    "conditional"
+  ],
+  "edits": [
+    {
+      "path": "country",
+      "value": "IN"
+    }
+  ]
+}

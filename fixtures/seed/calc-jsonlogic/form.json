@@ -1,0 +1,39 @@
+{
+  "components": [
+    {
+      "type": "number",
+      "key": "qty",
+      "label": "Qty",
+      "input": true
+    },
+    {
+      "type": "number",
+      "key": "price",
+      "label": "Price",
+      "input": true
+    },
+    {
+      "type": "number",
+      "key": "total",
+      "label": "Total",
+      "input": true,
+      "calculateValue": {
+        "*": [
+          {
+            "var": "data.qty"
+          },
+          {
+            "var": "data.price"
+          }
+        ]
+      }
+    },
+    {
+      "type": "button",
+      "key": "submit",
+      "label": "Submit",
+      "action": "submit",
+      "input": true
+    }
+  ]
+}

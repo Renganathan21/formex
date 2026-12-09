@@ -1,0 +1,843 @@
+{
+  "title": "Tables",
+  "name": "tables",
+  "display": "form",
+  "formx": {
+    "theme": {
+      "primary": "#0f6b5c",
+      "radius": "large",
+      "density": "comfortable",
+      "font": "\"Plus Jakarta Sans\", ui-sans-serif, system-ui, sans-serif"
+    }
+  },
+  "components": [
+    {
+      "type": "formxStack",
+      "key": "tablesIntro",
+      "input": false,
+      "formx": {
+        "stack": {
+          "direction": "column",
+          "gap": "xs"
+        }
+      },
+      "components": [
+        {
+          "type": "formxText",
+          "key": "tablesOver",
+          "input": false,
+          "formx": {
+            "text": {
+              "text": "Tables",
+              "variant": "overline"
+            }
+          }
+        },
+        {
+          "type": "formxText",
+          "key": "tablesTitle",
+          "input": false,
+          "formx": {
+            "text": {
+              "text": "Lists in cells, questionnaires, nested rows, trees and cascading dropdowns",
+              "variant": "title"
+            }
+          }
+        },
+        {
+          "type": "formxText",
+          "key": "tablesLead",
+          "input": false,
+          "formx": {
+            "text": {
+              "text": "Everything here is form JSON: a Data Grid whose KYC and Health columns each hold a list of questions (answer types come from the data), documents under each row, and a tree of accounts with totals.",
+              "variant": "small"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "datagrid",
+      "key": "applicants",
+      "label": "Applicants",
+      "input": true,
+      "formx": {
+        "features": {
+          "add": {
+            "enabled": true,
+            "options": {
+              "label": "Add applicant"
+            }
+          }
+        }
+      },
+      "defaultValue": [
+        {
+          "name": "Aisha Rahman",
+          "relation": "Self",
+          "kyc": [
+            {
+              "question": "Nationality",
+              "answerType": "select",
+              "options": [
+                "UAE",
+                "India",
+                "Pakistan",
+                "Philippines",
+                "United Kingdom",
+                "Other"
+              ],
+              "answer": null
+            },
+            {
+              "question": "Are you a politically exposed person?",
+              "answerType": "yesno",
+              "answer": null
+            },
+            {
+              "question": "Annual income (AED)",
+              "answerType": "number",
+              "answer": null
+            },
+            {
+              "question": "Source of funds",
+              "answerType": "multi",
+              "options": [
+                "Salary",
+                "Business",
+                "Investments",
+                "Inheritance"
+              ],
+              "answer": null
+            }
+          ],
+          "health": [
+            {
+              "question": "Do you smoke?",
+              "answerType": "yesno",
+              "answer": null
+            },
+            {
+              "question": "Height (cm)",
+              "answerType": "number",
+              "answer": null
+            },
+            {
+              "question": "Any surgery in the last 5 years? Tell us more.",
+              "answerType": "textarea",
+              "answer": null
+            },
+            {
+              "question": "Last medical check-up",
+              "answerType": "date",
+              "answer": null
+            }
+          ],
+          "documents": [
+            {
+              "title": "Passport",
+              "status": "Verified"
+            },
+            {
+              "title": "Emirates ID",
+              "status": "Pending"
+            }
+          ]
+        },
+        {
+          "name": "Omar Rahman",
+          "relation": "Spouse",
+          "kyc": [
+            {
+              "question": "Nationality",
+              "answerType": "select",
+              "options": [
+                "UAE",
+                "India",
+                "Pakistan",
+                "Philippines",
+                "United Kingdom",
+                "Other"
+              ],
+              "answer": null
+            },
+            {
+              "question": "Are you a politically exposed person?",
+              "answerType": "yesno",
+              "answer": null
+            },
+            {
+              "question": "Annual income (AED)",
+              "answerType": "number",
+              "answer": null
+            },
+            {
+              "question": "Source of funds",
+              "answerType": "multi",
+              "options": [
+                "Salary",
+                "Business",
+                "Investments",
+                "Inheritance"
+              ],
+              "answer": null
+            }
+          ],
+          "health": [
+            {
+              "question": "Do you smoke?",
+              "answerType": "yesno",
+              "answer": null
+            },
+            {
+              "question": "Height (cm)",
+              "answerType": "number",
+              "answer": null
+            },
+            {
+              "question": "Any surgery in the last 5 years? Tell us more.",
+              "answerType": "textarea",
+              "answer": null
+            },
+            {
+              "question": "Last medical check-up",
+              "answerType": "date",
+              "answer": null
+            }
+          ],
+          "documents": [
+            {
+              "title": "Passport",
+              "status": "Pending"
+            }
+          ]
+        }
+      ],
+      "components": [
+        {
+          "type": "textfield",
+          "key": "name",
+          "label": "Name",
+          "input": true,
+          "validate": {
+            "required": true
+          }
+        },
+        {
+          "type": "select",
+          "key": "relation",
+          "label": "Relation",
+          "input": true,
+          "widget": "html5",
+          "dataSrc": "values",
+          "data": {
+            "values": [
+              {
+                "label": "Self",
+                "value": "Self"
+              },
+              {
+                "label": "Spouse",
+                "value": "Spouse"
+              },
+              {
+                "label": "Child",
+                "value": "Child"
+              },
+              {
+                "label": "Parent",
+                "value": "Parent"
+              }
+            ]
+          }
+        },
+        {
+          "type": "formxList",
+          "key": "kyc",
+          "label": "KYC",
+          "input": true,
+          "formx": {
+            "list": {
+              "summary": "{{ (row.kyc || []).filter(function (a) { return a.answer !== null && a.answer !== undefined && a.answer !== ''; }).length }} of {{ (row.kyc || []).length }} answered"
+            },
+            "features": {
+              "add": {
+                "enabled": false
+              },
+              "remove": {
+                "enabled": false
+              }
+            }
+          },
+          "components": [
+            {
+              "type": "htmlelement",
+              "key": "kycQ",
+              "label": "Question",
+              "input": false,
+              "tag": "span",
+              "content": "{{ row.question }}"
+            },
+            {
+              "type": "dynamicField",
+              "key": "answer",
+              "label": "Answer",
+              "input": true,
+              "validate": {
+                "required": true
+              },
+              "formx": {
+                "dynamic": {
+                  "type": "{{ row.answerType }}",
+                  "options": "{{ row.options }}"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "formxList",
+          "key": "health",
+          "label": "Health",
+          "input": true,
+          "formx": {
+            "list": {
+              "summary": "{{ (row.health || []).filter(function (a) { return a.answer !== null && a.answer !== undefined && a.answer !== ''; }).length }} of {{ (row.health || []).length }} answered"
+            },
+            "features": {
+              "add": {
+                "enabled": false
+              },
+              "remove": {
+                "enabled": false
+              }
+            }
+          },
+          "components": [
+            {
+              "type": "htmlelement",
+              "key": "healthQ",
+              "label": "Question",
+              "input": false,
+              "tag": "span",
+              "content": "{{ row.question }}"
+            },
+            {
+              "type": "dynamicField",
+              "key": "answer",
+              "label": "Answer",
+              "input": true,
+              "validate": {
+                "required": true
+              },
+              "formx": {
+                "dynamic": {
+                  "type": "{{ row.answerType }}",
+                  "options": "{{ row.options }}"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "datagrid",
+          "key": "documents",
+          "label": "Documents",
+          "input": true,
+          "formx": {
+            "detail": true
+          },
+          "components": [
+            {
+              "type": "textfield",
+              "key": "title",
+              "label": "Document",
+              "input": true
+            },
+            {
+              "type": "dynamicField",
+              "key": "status",
+              "label": "Status",
+              "input": true,
+              "formx": {
+                "dynamic": {
+                  "type": "select",
+                  "options": "Pending, Verified, Rejected"
+                }
+              }
+            },
+            {
+              "type": "textarea",
+              "key": "note",
+              "label": "Note",
+              "input": true,
+              "rows": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "formxStack",
+      "key": "treeRow",
+      "input": false,
+      "formx": {
+        "stack": {
+          "direction": "row",
+          "gap": "lg",
+          "align": "start",
+          "stackBelow": 900
+        }
+      },
+      "components": [
+        {
+          "type": "formxTreeGrid",
+          "key": "accounts",
+          "label": "Accounts",
+          "input": false,
+          "formx": {
+            "tree": {
+              "items": "{{ data.accounts }}",
+              "idKey": "id",
+              "openLevels": 1,
+              "selection": {
+                "path": "page.account"
+              },
+              "columns": [
+                {
+                  "label": "Account",
+                  "value": "name"
+                },
+                {
+                  "label": "Budget",
+                  "value": "budget",
+                  "format": "currency",
+                  "currency": "AED",
+                  "align": "end",
+                  "rollup": "sum"
+                },
+                {
+                  "label": "Spent",
+                  "value": "spent",
+                  "format": "currency",
+                  "currency": "AED",
+                  "align": "end",
+                  "rollup": "sum"
+                },
+                {
+                  "label": "Used",
+                  "value": "{{ item.budget ? Math.round(item.spent / item.budget * 100) + '%' : '' }}",
+                  "align": "end"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "formxCard",
+          "key": "accountCard",
+          "input": false,
+          "formx": {
+            "card": {
+              "variant": "tinted",
+              "tone": "primary",
+              "icon": "doc",
+              "title": "Selected account",
+              "subtitle": "{{ page.account ? page.account : \"Click a row in the tree\" }}"
+            }
+          },
+          "components": [
+            {
+              "type": "formxText",
+              "key": "accountHint",
+              "input": false,
+              "formx": {
+                "text": {
+                  "text": "Rows can run steps when clicked, e.g. open a record or load its details into screen state.",
+                  "variant": "small"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "hidden",
+      "key": "accounts",
+      "input": true,
+      "defaultValue": [
+        {
+          "id": "OPS",
+          "name": "Operations",
+          "children": [
+            {
+              "id": "OPS-IT",
+              "name": "IT",
+              "children": [
+                {
+                  "id": "OPS-IT-1",
+                  "name": "Cloud hosting",
+                  "budget": 48000,
+                  "spent": 41250
+                },
+                {
+                  "id": "OPS-IT-2",
+                  "name": "Laptops",
+                  "budget": 36000,
+                  "spent": 38900
+                },
+                {
+                  "id": "OPS-IT-3",
+                  "name": "Licences",
+                  "budget": 22000,
+                  "spent": 9800
+                }
+              ]
+            },
+            {
+              "id": "OPS-FAC",
+              "name": "Facilities",
+              "children": [
+                {
+                  "id": "OPS-FAC-1",
+                  "name": "Rent",
+                  "budget": 120000,
+                  "spent": 120000
+                },
+                {
+                  "id": "OPS-FAC-2",
+                  "name": "Utilities",
+                  "budget": 18000,
+                  "spent": 11420
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MKT",
+          "name": "Marketing",
+          "children": [
+            {
+              "id": "MKT-1",
+              "name": "Campaigns",
+              "budget": 60000,
+              "spent": 27300
+            },
+            {
+              "id": "MKT-2",
+              "name": "Events",
+              "budget": 25000,
+              "spent": 25600
+            },
+            {
+              "id": "MKT-3",
+              "name": "Content",
+              "budget": 15000,
+              "spent": 6100
+            }
+          ]
+        },
+        {
+          "id": "PPL",
+          "name": "People",
+          "children": [
+            {
+              "id": "PPL-HR",
+              "name": "Hiring",
+              "children": [
+                {
+                  "id": "PPL-HR-1",
+                  "name": "Recruiters",
+                  "budget": 30000,
+                  "spent": 12000
+                },
+                {
+                  "id": "PPL-HR-2",
+                  "name": "Job boards",
+                  "budget": 8000,
+                  "spent": 7400
+                }
+              ]
+            },
+            {
+              "id": "PPL-2",
+              "name": "Training",
+              "budget": 20000,
+              "spent": 4300
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "formxStack",
+      "key": "cascadeIntro",
+      "input": false,
+      "formx": {
+        "stack": {
+          "direction": "column",
+          "gap": "xs"
+        }
+      },
+      "components": [
+        {
+          "type": "formxText",
+          "key": "cascadeTitle",
+          "input": false,
+          "formx": {
+            "text": {
+              "text": "Cascading dropdowns",
+              "variant": "heading"
+            }
+          }
+        },
+        {
+          "type": "formxText",
+          "key": "cascadeLead",
+          "input": false,
+          "formx": {
+            "text": {
+              "text": "Country and state are fixed lists (each state names its country); the city list comes from an API that receives the state. Each waits for the one above and is cleared when it changes. The same chain works in every row of a table.",
+              "variant": "small"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "columns",
+      "key": "addressCols",
+      "input": false,
+      "columns": [
+        {
+          "width": 4,
+          "components": [
+            {
+              "type": "select",
+              "key": "country",
+              "label": "Country",
+              "input": true,
+              "placeholder": "Choose a country",
+              "data": {
+                "values": [
+                  {
+                    "label": "United Arab Emirates",
+                    "value": "AE"
+                  },
+                  {
+                    "label": "India",
+                    "value": "IN"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "width": 4,
+          "components": [
+            {
+              "type": "select",
+              "key": "state",
+              "label": "State / emirate",
+              "input": true,
+              "placeholder": "Choose a state",
+              "data": {
+                "values": [
+                  {
+                    "label": "Dubai",
+                    "value": "DXB",
+                    "parent": "AE"
+                  },
+                  {
+                    "label": "Abu Dhabi",
+                    "value": "AUH",
+                    "parent": "AE"
+                  },
+                  {
+                    "label": "Sharjah",
+                    "value": "SHJ",
+                    "parent": "AE"
+                  },
+                  {
+                    "label": "Tamil Nadu",
+                    "value": "TN",
+                    "parent": "IN"
+                  },
+                  {
+                    "label": "Karnataka",
+                    "value": "KA",
+                    "parent": "IN"
+                  },
+                  {
+                    "label": "Maharashtra",
+                    "value": "MH",
+                    "parent": "IN"
+                  }
+                ]
+              },
+              "formx": {
+                "cascade": {
+                  "dependsOn": [
+                    {
+                      "field": "country"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "width": 4,
+          "components": [
+            {
+              "type": "select",
+              "key": "city",
+              "label": "City",
+              "input": true,
+              "placeholder": "Choose a city",
+              "dataSrc": "url",
+              "disableLimit": true,
+              "data": {
+                "url": "/api/v2/cities"
+              },
+              "valueProperty": "id",
+              "template": "<span>{{ item.name }}</span>",
+              "formx": {
+                "cascade": {
+                  "dependsOn": [
+                    {
+                      "field": "state"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "datagrid",
+      "key": "branches",
+      "label": "Branches",
+      "input": true,
+      "defaultValue": [
+        {
+          "branch": "Head office",
+          "country": "AE",
+          "state": "DXB",
+          "city": "dxb-marina"
+        },
+        {
+          "branch": "Delivery centre",
+          "country": "IN"
+        }
+      ],
+      "components": [
+        {
+          "type": "textfield",
+          "key": "branch",
+          "label": "Branch",
+          "input": true
+        },
+        {
+          "type": "select",
+          "key": "country",
+          "label": "Country",
+          "input": true,
+          "placeholder": "Choose a country",
+          "data": {
+            "values": [
+              {
+                "label": "United Arab Emirates",
+                "value": "AE"
+              },
+              {
+                "label": "India",
+                "value": "IN"
+              }
+            ]
+          }
+        },
+        {
+          "type": "select",
+          "key": "state",
+          "label": "State / emirate",
+          "input": true,
+          "placeholder": "Choose a state",
+          "data": {
+            "values": [
+              {
+                "label": "Dubai",
+                "value": "DXB",
+                "parent": "AE"
+              },
+              {
+                "label": "Abu Dhabi",
+                "value": "AUH",
+                "parent": "AE"
+              },
+              {
+                "label": "Sharjah",
+                "value": "SHJ",
+                "parent": "AE"
+              },
+              {
+                "label": "Tamil Nadu",
+                "value": "TN",
+                "parent": "IN"
+              },
+              {
+                "label": "Karnataka",
+                "value": "KA",
+                "parent": "IN"
+              },
+              {
+                "label": "Maharashtra",
+                "value": "MH",
+                "parent": "IN"
+              }
+            ]
+          },
+          "formx": {
+            "cascade": {
+              "dependsOn": [
+                {
+                  "field": "country"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "select",
+          "key": "city",
+          "label": "City",
+          "input": true,
+          "placeholder": "Choose a city",
+          "dataSrc": "url",
+          "disableLimit": true,
+          "data": {
+            "url": "/api/v2/cities"
+          },
+          "valueProperty": "id",
+          "template": "<span>{{ item.name }}</span>",
+          "formx": {
+            "cascade": {
+              "dependsOn": [
+                {
+                  "field": "state"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "components": [
+    {
+      "type": "datagrid",
+      "key": "lines",
+      "label": "Lines",
+      "input": true,
+      "components": [
+        {
+          "type": "number",
+          "key": "qty",
+          "label": "Qty",
+          "input": true
+        },
+        {
+          "type": "number",
+          "key": "price",
+          "label": "Price",
+          "input": true
+        },
+        {
+          "type": "number",
+          "key": "amount",
+          "label": "Amount",
+          "input": true,
+          "calculateValue": "value = (row.qty || 0) * (row.price || 0);"
+        }
+      ]
+    },
+    {
+      "type": "number",
+      "key": "total",
+      "label": "Total",
+      "input": true,
+      "calculateValue": "value = _.sumBy(data.lines, \"amount\");"
+    },
+    {
+      "type": "button",
+      "key": "submit",
+      "label": "Submit",
+      "action": "submit",
+      "input": true
+    }
+  ]
+}

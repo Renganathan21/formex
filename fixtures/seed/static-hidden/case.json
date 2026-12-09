@@ -1,0 +1,13 @@
+{
+  "description": "Static hidden: true keeps its value in data even after the form is edited; clearOnHide applies to conditional and logic hiding only.",
+  "tags": [
+    "conditional",
+    "clearOnHide"
+  ],
+  "edits": [
+    {
+      "path": "shown",
+      "value": "y"
+    }
+  ]
+}

@@ -1,0 +1,274 @@
+{
+  "title": "Payment status",
+  "name": "paymentStatus",
+  "display": "form",
+  "formx": {
+    "theme": {
+      "primary": "#0f6b5c",
+      "radius": "large",
+      "density": "comfortable",
+      "font": "\"Plus Jakarta Sans\", ui-sans-serif, system-ui, sans-serif"
+    },
+    "css": ".vc-pay { max-width: 640px; margin: 0 auto; }"
+  },
+  "components": [
+    {
+      "type": "hidden",
+      "key": "ref",
+      "input": true,
+      "defaultValue": "PAY-3412"
+    },
+    {
+      "type": "hidden",
+      "key": "plan",
+      "input": true,
+      "defaultValue": "Aster Drive Secure"
+    },
+    {
+      "type": "hidden",
+      "key": "insurer",
+      "input": true,
+      "defaultValue": "Aster General"
+    },
+    {
+      "type": "hidden",
+      "key": "amount",
+      "input": true,
+      "defaultValue": "3412"
+    },
+    {
+      "type": "hidden",
+      "key": "name",
+      "input": true,
+      "defaultValue": "Priya Raman"
+    },
+    {
+      "type": "formxDataSource",
+      "key": "paymentCheck",
+      "input": false,
+      "formx": {
+        "source": {
+          "request": {
+            "url": "/api/v2/payments/{{ data.ref }}",
+            "method": "GET",
+            "params": [
+              {
+                "key": "amount",
+                "value": "{{ data.amount }}"
+              }
+            ],
+            "into": "page.payment"
+          },
+          "every": 2,
+          "until": "{{ page.payment && page.payment.status !== 'pending' }}"
+        }
+      }
+    },
+    {
+      "type": "formxStack",
+      "key": "pay",
+      "input": false,
+      "formx": {
+        "stack": {
+          "direction": "column",
+          "gap": "lg"
+        }
+      },
+      "components": [
+        {
+          "type": "formxStatusView",
+          "key": "status",
+          "input": false,
+          "formx": {
+            "status": {
+              "value": "{{ page.payment ? page.payment.status : \"pending\" }}",
+              "states": [
+                {
+                  "match": "paid, success",
+                  "tone": "success",
+                  "icon": "success",
+                  "title": "Payment successful",
+                  "message": "AED {{ Number(data.amount || 0).toLocaleString('en-US') }} paid to {{ data.insurer }}. Your policy is active from tomorrow."
+                },
+                {
+                  "match": "pending, processing",
+                  "tone": "info",
+                  "busy": true,
+                  "title": "Confirming your payment",
+                  "message": "This usually takes a few seconds. Please keep this page open."
+                },
+                {
+                  "match": "failed, declined",
+                  "tone": "danger",
+                  "icon": "failed",
+                  "title": "Payment failed",
+                  "message": "Your bank declined the payment. Nothing was charged."
+                },
+                {
+                  "match": "cancelled",
+                  "tone": "neutral",
+                  "icon": "cancelled",
+                  "title": "Payment cancelled",
+                  "message": "You can choose a plan and pay again at any time."
+                },
+                {
+                  "match": "",
+                  "tone": "warning",
+                  "icon": "warning",
+                  "title": "We could not confirm the payment",
+                  "message": "Please check again in a few minutes."
+                }
+              ],
+              "details": [
+                {
+                  "label": "Reference",
+                  "value": "{{ data.ref }}"
+                },
+                {
+                  "label": "Plan",
+                  "value": "{{ data.insurer }} · {{ data.plan }}"
+                },
+                {
+                  "label": "Policy holder",
+                  "value": "{{ data.name }}"
+                },
+                {
+                  "label": "Amount",
+                  "value": "AED {{ Number(data.amount || 0).toLocaleString('en-US') }}"
+                },
+                {
+                  "label": "Paid with",
+                  "value": "{{ page.payment && page.payment.method }}"
+                }
+              ]
+            }
+          },
+          "components": [
+            {
+              "type": "button",
+              "key": "printReceipt",
+              "label": "Download receipt",
+              "input": true,
+              "action": "custom",
+              "theme": "primary",
+              "custom": "window.print();",
+              "customConditional": "show = page.payment && page.payment.status === 'paid';"
+            },
+            {
+              "type": "button",
+              "key": "tryAgain",
+              "label": "Choose a plan again",
+              "input": true,
+              "action": "actions",
+              "theme": "primary",
+              "formx": {
+                "actions": [
+                  {
+                    "type": "navigate",
+                    "url": "/quote",
+                    "target": "route"
+                  }
+                ]
+              },
+              "customConditional": "show = page.payment && (page.payment.status === 'failed' || page.payment.status === 'cancelled');"
+            }
+          ]
+        },
+        {
+          "type": "formxSteps",
+          "key": "journey",
+          "input": false,
+          "formx": {
+            "steps": {
+              "steps": [
+                {
+                  "key": "quote",
+                  "label": "Quote"
+                },
+                {
+                  "key": "pay",
+                  "label": "Payment"
+                },
+                {
+                  "key": "policy",
+                  "label": "Policy issued"
+                }
+              ],
+              "current": "{{ page.payment && page.payment.status === 'paid' ? 'policy' : 'pay' }}",
+              "failed": "{{ page.payment && (page.payment.status === 'failed' || page.payment.status === 'cancelled') }}",
+              "done": "{{ page.payment && page.payment.status === 'paid' }}"
+            }
+          }
+        },
+        {
+          "type": "formxStack",
+          "key": "next",
+          "input": false,
+          "formx": {
+            "stack": {
+              "direction": "column",
+              "gap": "sm"
+            },
+            "showIf": "{{ page.payment && page.payment.status === 'paid' }}"
+          },
+          "components": [
+            {
+              "type": "formxText",
+              "key": "nextTitle",
+              "input": false,
+              "formx": {
+                "text": {
+                  "text": "What happens next",
+                  "variant": "heading"
+                }
+              }
+            },
+            {
+              "type": "formxCard",
+              "key": "next1",
+              "input": false,
+              "formx": {
+                "card": {
+                  "variant": "outline",
+                  "icon": "doc",
+                  "title": "Your policy document is on its way",
+                  "subtitle": "It reaches your email within ten minutes. Keep it for claims and renewals."
+                }
+              },
+              "components": []
+            },
+            {
+              "type": "formxCard",
+              "key": "next2",
+              "input": false,
+              "formx": {
+                "card": {
+                  "variant": "outline",
+                  "icon": "family",
+                  "title": "Add a nominee",
+                  "subtitle": "It takes a minute and makes claims faster for your family."
+                }
+              },
+              "components": []
+            },
+            {
+              "type": "formxCard",
+              "key": "next3",
+              "input": false,
+              "formx": {
+                "card": {
+                  "variant": "outline",
+                  "icon": "clock",
+                  "title": "Renewal reminder set",
+                  "subtitle": "We will remind you 30 days before the policy ends."
+                }
+              },
+              "components": []
+            }
+          ]
+        }
+      ],
+      "customClass": "vc-pay"
+    }
+  ]
+}

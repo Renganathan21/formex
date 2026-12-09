@@ -1,0 +1,27 @@
+{
+  "display": "form",
+  "components": [
+    {
+      "type": "textfield",
+      "key": "title",
+      "label": "Title"
+    },
+    {
+      "type": "number",
+      "key": "count",
+      "label": "Count"
+    },
+    {
+      "type": "datagrid",
+      "key": "rows",
+      "label": "Rows",
+      "components": [
+        {
+          "type": "textfield",
+          "key": "cell",
+          "label": "Cell"
+        }
+      ]
+    }
+  ]
+}

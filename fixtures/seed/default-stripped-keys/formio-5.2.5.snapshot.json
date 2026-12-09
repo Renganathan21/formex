@@ -1,0 +1,18 @@
+{
+  "data": {
+    "count": 3,
+    "rows": [
+      {
+        "cell": "a"
+      }
+    ],
+    "title": "T"
+  },
+  "errors": [],
+  "visible": [
+    "count",
+    "rows",
+    "rows[0].cell",
+    "title"
+  ]
+}

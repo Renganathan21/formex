@@ -1,0 +1,7 @@
+{
+  "description": "A datagrid with no data gets its default rows; children fill empty values.",
+  "tags": [
+    "datagrid",
+    "defaults"
+  ]
+}
