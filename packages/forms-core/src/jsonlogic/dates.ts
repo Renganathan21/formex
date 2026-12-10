@@ -1,6 +1,6 @@
 /**
  * Date operations (spec 8.5). Same names and argument order as the Moment-based ops in
- * the IntelliCreator app; implemented on native Date so the core has no date dependency.
+ * the host application; implemented on native Date so the core has no date dependency.
  *
  * Inputs: ISO strings, "YYYY-MM-DD", epoch milliseconds or Date. Outputs: ISO strings,
  * except `today` / `currentDate` ("YYYY-MM-DD") and the getters (numbers). Local time,

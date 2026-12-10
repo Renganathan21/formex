@@ -62,7 +62,7 @@ async function unmount(m: { root: Root; host: HTMLElement }) {
 }
 
 /**
- * Checks that a component definition works with the renderer (create, edit and view modes),
+ * Checks that a component definition works with the form view (create, edit and view modes),
  * stores plain JSON, survives a value written from outside, does not redraw when an unrelated
  * field changes, appears in the builder palette and canvas, and that its settings tabs render.
  */

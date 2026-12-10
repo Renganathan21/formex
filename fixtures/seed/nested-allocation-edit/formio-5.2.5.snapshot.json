@@ -1,0 +1,31 @@
+{
+  "data": {
+    "allocation": {
+      "lines": [
+        {
+          "reference": "REF-001",
+          "type": "manual"
+        },
+        {
+          "reference": "",
+          "type": "manual"
+        }
+      ]
+    }
+  },
+  "errors": [
+    {
+      "path": "allocation.lines[1].reference",
+      "ruleName": "required",
+      "message": "Reference is required"
+    }
+  ],
+  "visible": [
+    "allocation",
+    "allocation.lines",
+    "allocation.lines[0].reference",
+    "allocation.lines[0].type",
+    "allocation.lines[1].reference",
+    "allocation.lines[1].type"
+  ]
+}

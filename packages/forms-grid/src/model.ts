@@ -1,7 +1,7 @@
 /**
  * Framework-free model of the data sheet: columns, selection, keyboard movement,
  * clipboard (TSV), virtual window, value formatting / parsing and the sort / filter view.
- * Everything here is pure so it is tested without a DOM and reused by any renderer.
+ * Everything here is pure so it is tested without a DOM and reused by any form view.
  */
 
 // Columns, formatting / parsing, the view (sort, search, filters) live in @formx/forms-core,

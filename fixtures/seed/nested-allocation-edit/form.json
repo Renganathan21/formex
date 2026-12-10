@@ -1,0 +1,30 @@
+{
+  "display": "form",
+  "components": [
+    {
+      "type": "container",
+      "key": "allocation",
+      "label": "Allocation",
+      "input": true,
+      "components": [
+        {
+          "type": "datagrid",
+          "key": "lines",
+          "label": "Allocation lines",
+          "input": true,
+          "components": [
+            { "type": "textfield", "key": "type", "label": "Type", "input": true },
+            {
+              "type": "textfield",
+              "key": "reference",
+              "label": "Reference",
+              "input": true,
+              "validate": { "required": true },
+              "conditional": { "show": true, "when": "type", "eq": "manual" }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

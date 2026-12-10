@@ -32,7 +32,7 @@ const WORKSPACE_ENTRY_MAP = {
   '@formx/forms-core': path.join(ROOT, 'packages/forms-core/src/index.ts'),
   '@formx/forms-core/grid': path.join(ROOT, 'packages/forms-core/src/grid.ts'),
   '@formx/forms-core/code': path.join(ROOT, 'packages/forms-core/src/code.ts'),
-  '@formx/forms-renderer': path.join(ROOT, 'packages/forms-renderer/src/index.ts'),
+  '@formx/forms-view': path.join(ROOT, 'packages/forms-view/src/index.ts'),
   '@formx/forms-react': path.join(ROOT, 'packages/forms-react/src/index.ts'),
   '@formx/forms-react/grid': path.join(ROOT, 'packages/forms-react/src/grid.ts'),
   '@formx/forms-react/actions': path.join(ROOT, 'packages/forms-react/src/actions.ts'),
@@ -42,8 +42,8 @@ const WORKSPACE_ENTRY_MAP = {
   '@formx/forms-builder/headless': path.join(ROOT, 'packages/forms-builder/src/headless.ts'),
   '@formx/forms-builder/testing': path.join(ROOT, 'packages/forms-builder/src/testing.tsx'),
   '@formx/forms-pages': path.join(ROOT, 'packages/forms-pages/src/index.ts'),
-  '@formx/forms-intelicreator': path.join(ROOT, 'packages/forms-intelicreator/src/index.ts'),
-  '@formx/forms-intelicreator/builder': path.join(ROOT, 'packages/forms-intelicreator/src/builder.ts'),
+  '@formx/forms-adapter': path.join(ROOT, 'packages/forms-adapter/src/index.ts'),
+  '@formx/forms-adapter/builder': path.join(ROOT, 'packages/forms-adapter/src/builder.ts'),
 };
 
 const workspaceSourcePlugin = {

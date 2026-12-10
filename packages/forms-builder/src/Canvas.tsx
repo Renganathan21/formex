@@ -6,7 +6,7 @@ import type { EditorTab } from './ComponentEditor.js';
 
 import { IconArrowDown, IconArrowUp, IconBookmark, IconCode, IconCopy, IconEye, IconGrip, IconPencil, IconSettings, IconSwap, IconTrash, IconZap } from '@formx/forms-react';
 /**
- * The builder canvas: the real renderer draws the form (columns side by side, flex rows,
+ * The builder canvas: the real form view draws the form (columns side by side, flex rows,
  * panels, tabs), and the builder hooks put a frame with an edit icon and a toolbar around
  * every component, and drop targets in every list. What you see is how the form renders.
  */
@@ -173,7 +173,7 @@ function SlotList({ parent, slot, nodes, horizontal }: { parent: Node | null; sl
 const CANVAS_EAGER = 30;
 
 function NodeList({ nodes }: { nodes: Node[] }) {
-  // Rendered by the real renderer's NodeView via Children → each node frames itself. A long list
+  // Rendered by the real form view's NodeView via Children → each node frames itself. A long list
   // builds its first sections at once and the rest when idle or scrolled near, so a large form opens fast.
   return <Children nodes={nodes} deferAfter={nodes.length > CANVAS_EAGER + 10 ? CANVAS_EAGER : undefined} />;
 }

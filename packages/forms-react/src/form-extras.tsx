@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { FormEngine, FormSchema, RenderMode, ResolvedFeature } from '@formx/forms-core';
-import type { Translator } from '@formx/forms-renderer';
+import type { Translator } from '@formx/forms-view';
 
 /**
  * Form-wide extras behind FORM_FEATURES (Phase 5): drafts kept in this browser and toast

@@ -1,11 +1,11 @@
 import { createContext, useContext } from 'react';
 import type { CodeOptions, FeatureDefaults, FormEngine, FormError, Node, RenderMode } from '@formx/forms-core';
-import type { SanitizeOptions, Translator } from '@formx/forms-renderer';
+import type { SanitizeOptions, Translator } from '@formx/forms-view';
 import type { ReactComponentRegistry } from './registry.js';
 import type { RequestManager } from './requests.js';
 import type { AuthConfig } from './request.js';
 
-/** Renderer options with Form.io names (spec section 3, "Options passed to the renderer"). */
+/** Form view options with Form.io names (spec section 3, "Options passed to the form view"). */
 export interface FormOptions extends SanitizeOptions {
   readOnly?: boolean;
   noAlerts?: boolean;

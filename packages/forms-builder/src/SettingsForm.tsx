@@ -60,7 +60,7 @@ const blank = (v: unknown) => v === undefined || v === null || v === '' || (Arra
 const same = (a: unknown, b: unknown) => a === b || JSON.stringify(a) === JSON.stringify(b);
 
 /**
- * A component's own settings, rendered by the real renderer with the component's schema as the
+ * A component's own settings, rendered by the real form view with the component's schema as the
  * form's data: a field keyed "formx.rating.max" edits that path. Only the fields the user
  * changes are written back; a field emptied that was not set before is left out of the JSON.
  */

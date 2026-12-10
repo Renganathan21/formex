@@ -1,0 +1,10 @@
+{
+  "data": {
+    "allocation": {
+      "lines": [
+        { "type": "manual", "reference": "REF-001" },
+        { "type": "automatic" }
+      ]
+    }
+  }
+}

@@ -1,6 +1,6 @@
 /**
  * The page the browser tests drive: every component FormX ships (built-ins, Data Sheet, Pages
- * blocks, IntelliCreator customs) in one registry, and a small API on window.formx.
+ * blocks, host application customs) in one registry, and a small API on window.formx.
  */
 import { createRoot, type Root } from 'react-dom/client';
 import { flushSync } from 'react-dom';
@@ -8,13 +8,13 @@ import type { ComponentSchema, FormSchema } from '@formx/forms-core';
 import { createDefaultRegistry, Form, loadFormLibs, loadSanitizer, preloadComponents, preloadSchemaFeatures, type FormHandle, type FormOptions } from '@formx/forms-react';
 import { registerDataSheet } from '@formx/forms-grid';
 import { pagesComponents } from '@formx/forms-pages';
-import { registerInteliCreatorComponents } from '@formx/forms-intelicreator';
+import { registerHostComponents } from '@formx/forms-adapter';
 import { newComponent } from '@formx/forms-builder';
 
 const registry = createDefaultRegistry();
 registerDataSheet(registry);
 registry.register(pagesComponents);
-registerInteliCreatorComponents(registry);
+registerHostComponents(registry);
 
 let root: Root | null = null;
 let handle: FormHandle | null = null;

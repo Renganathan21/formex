@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { andQueries, fieldColumns, filterValues, fromQueryBuilder, toQueryBuilder, toWhere, type QueryField } from '../src/grid.js';
 
-// IntelliCreator searchspec fields (react-querybuilder).
+// host application searchspec fields (react-querybuilder).
 const fields: QueryField[] = [
   { name: 'account.account_name', label: 'Client Name', inputType: 'text' },
   { name: 'account.limit', label: 'Limit', inputType: 'number' },
@@ -40,7 +40,7 @@ describe('search queries', () => {
     expect(rest).toHaveLength(2);
   });
 
-  it('writes SQL the way IntelliCreator does: LOWER() for text, date() for datetime-local, quotes escaped', () => {
+  it('writes SQL the way host application does: LOWER() for text, date() for datetime-local, quotes escaped', () => {
     const q = toQueryBuilder(
       {
         logic: 'and',

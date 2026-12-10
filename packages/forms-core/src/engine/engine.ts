@@ -39,7 +39,7 @@ export interface EngineOptions {
   evaluator?: 'trusted' | 'sandboxed';
   /** Extra variables for every expression (moment, user, token, config, …). */
   evalContext?: Record<string, unknown>;
-  /** Renderer options exposed to expressions as `options`. */
+  /** Form view options exposed to expressions as `options`. */
   options?: Record<string, unknown>;
   language?: string;
   /** Per-form message overrides: { required: "…" }. */

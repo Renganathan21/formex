@@ -15,7 +15,7 @@ export interface CaseEdit {
   value: JsonValue;
 }
 
-/** Renderer options the harness passes through (Form.io names; FormX adds `mode`). */
+/** Form view options the harness passes through (Form.io names; FormX adds `mode`). */
 export interface CaseOptions {
   readOnly?: boolean;
   /** FormX only (spec 8.7). Ignored by the Form.io adapter. */

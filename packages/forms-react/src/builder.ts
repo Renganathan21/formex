@@ -2,7 +2,7 @@ import { createContext, type ReactNode } from 'react';
 import type { FieldState, Node } from '@formx/forms-core';
 
 /**
- * Hooks a form builder plugs into the renderer, so its canvas shows the real components in
+ * Hooks a form builder plugs into the form view, so its canvas shows the real components in
  * their real layout (columns side by side, flex rows) with builder chrome around them.
  * Outside a builder this context is null and rendering is unchanged.
  */

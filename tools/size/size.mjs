@@ -21,8 +21,8 @@ const budgets = JSON.parse(readFileSync(join(root, 'tools/size/budgets.json'), '
 /** Entry points: what a consuming app writes. React itself is excluded (the app has it). */
 const scenarios = {
   'engine only (@formx/forms-core)': `import { createFormEngine } from '@formx/forms-core'; console.log(createFormEngine);`,
-  'renderer (<Form>)': `import { Form } from '@formx/forms-react'; console.log(Form);`,
-  'renderer + Data Sheet': `import { Form } from '@formx/forms-react'; import { dataSheetComponent } from '@formx/forms-grid'; console.log(Form, dataSheetComponent);`,
+  'form view (<Form>)': `import { Form } from '@formx/forms-react'; console.log(Form);`,
+  'form view + Data Sheet': `import { Form } from '@formx/forms-react'; import { dataSheetComponent } from '@formx/forms-grid'; console.log(Form, dataSheetComponent);`,
   'builder (<FormBuilder>)': `import { FormBuilder } from '@formx/forms-builder'; console.log(FormBuilder);`,
 };
 

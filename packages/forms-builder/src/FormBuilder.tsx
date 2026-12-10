@@ -63,7 +63,7 @@ const writeTemplates = (list: FormTemplate[]) => {
 };
 
 /**
- * <FormBuilder>: palette → WYSIWYG canvas (the real renderer with builder frames) → a
+ * <FormBuilder>: palette → WYSIWYG canvas (the real form view with builder frames) → a
  * component editor in a modal dialog or a right-side overlay panel, plus a live preview on
  * sample data. The builder only edits Form.io JSON.
  */
@@ -443,7 +443,7 @@ export function FormBuilder({ initialForm, registry, sampleData = EMPTY, editor 
     if (editOnAdd) setEditing({ id: c.id as string, isNew: true });
   };
 
-  /** The tab open on the canvas for a tabs component (the renderer keeps it; read from the page). */
+  /** The tab open on the canvas for a tabs component (the form view keeps it; read from the page). */
   const openTabOf = (id: string): number => {
     const tabs = canvasRef.current?.querySelector(`[data-vb-id="${id.replace(/["\\]/g, '\\$&')}"] [role="tablist"]`)?.children;
     const i = tabs ? [...tabs].findIndex((t) => t.getAttribute('aria-selected') === 'true') : -1;
@@ -883,7 +883,7 @@ export function FormBuilder({ initialForm, registry, sampleData = EMPTY, editor 
           <section className="vb-preview" aria-label="Live preview">
             <div className="vb-preview-bar">
               <b>Live preview</b>
-              <span className="vb-muted">real renderer and engine, sample data</span>
+              <span className="vb-muted">real form view and engine, sample data</span>
               <select className="vb-input vb-small" value={previewMode} onChange={(e) => setPreviewMode(e.target.value as typeof previewMode)} aria-label="Preview mode">
                 <option value="create">create</option>
                 <option value="edit">edit</option>

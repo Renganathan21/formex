@@ -1,12 +1,12 @@
 /**
- * Search queries (Phase 3): the filter model as a react-querybuilder query (IntelliCreator's
- * PickList `searchspec`), as SQL "where" text (what IntelliCreator's backend takes), and the
+ * Search queries (Phase 3): the filter model as a react-querybuilder query (host application's
+ * PickList `searchspec`), as SQL "where" text (what host application's backend takes), and the
  * search fields as filter columns. Pure; shared by the Pick List, the grids and the builder.
  */
 import { activeConditions, columnKind, customOperator, OPERATORS, type FilterItem, type FilterModel, type FilterOp } from './filters.js';
 import type { ColumnEditor, SheetColumn } from './model.js';
 
-/** A searchable field, as react-querybuilder / IntelliCreator `searchspec.fields` describe it. */
+/** A searchable field, as react-querybuilder / host application `searchspec.fields` describe it. */
 export interface QueryField {
   name: string;
   label?: string;
@@ -178,7 +178,7 @@ const like = (v: unknown) => String(v ?? '').replace(/'/g, "''");
 const SAFE_FIELD = /^[A-Za-z_][\w.]*$/;
 
 /**
- * SQL "where" text for a query, the way IntelliCreator builds it (react-querybuilder's SQL
+ * SQL "where" text for a query, the way host application builds it (react-querybuilder's SQL
  * format with LOWER() for text and date() for datetime-local fields). Values are quoted with
  * single quotes doubled; rules on fields that are not plain identifiers are dropped.
  */

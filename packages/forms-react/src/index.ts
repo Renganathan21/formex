@@ -45,7 +45,7 @@ export { MaskedInput, type MaskedInputProps } from './components/masked.js';
 export { FORMX_FORMS_CSS } from './styles.js';
 export { themeStyle, type FormTheme } from './theme.js';
 // On-demand dependencies <Form> waits for; an app may load them early, or provide its own lodash/moment.
-export { loadSanitizer } from '@formx/forms-renderer';
+export { loadSanitizer } from '@formx/forms-view';
 export { preloadSchemaFeatures, registerSchemaPreload, type SchemaPreload } from './preload.js';
 // Action steps (run by buttons, data sources and lists; the runner loads with them).
 export type { ActionContext, ActionStep } from './actions.js';

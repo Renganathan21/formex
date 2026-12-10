@@ -1,5 +1,5 @@
 /**
- * The demo host: a stand-in for the IntelliCreator app. It knows nothing about quotes or payments.
+ * The demo host: a stand-in for the host application. It knows nothing about quotes or payments.
  * Each route is a page whose whole UI is a form schema (JSON), rendered the way the app renders
  * Form.io today: <Form schema data options={{ sanitize: false }} />. The same JSON opens in the
  * builder at /builder/<page>; edits are kept in this browser and the page renders them.

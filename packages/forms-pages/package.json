@@ -28,7 +28,7 @@
   "dependencies": {
     "@formx/forms-core": "workspace:*",
     "@formx/forms-react": "workspace:*",
-    "@formx/forms-renderer": "workspace:*"
+    "@formx/forms-view": "workspace:*"
   },
   "peerDependencies": {
     "react": "^18.3.0 || >=19.0.0",

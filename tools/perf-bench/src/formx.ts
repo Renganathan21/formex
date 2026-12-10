@@ -18,7 +18,7 @@ import { expectedTotal, gridRows, gridSchema, LARGE_SCENARIOS, SCENARIOS, type S
  *
  * React runs its production build. Each scenario gets a fresh page; on-demand code is loaded
  * before timing starts (the Form.io bundle is loaded before its timings too).
- * Writes results/formx-<grid>.json.
+ * Writes results/formx-<grid>.json. Set FORMX_BENCH_OUTPUT_DIR for local comparisons.
  */
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -35,6 +35,11 @@ const only = args.find((a, i) => !a.startsWith('--') && !['--grid', '--runs'].in
 const GRIDS = { sheet: 'formxDataSheet', datagrid: 'datagrid' } as const;
 type GridName = keyof typeof GRIDS;
 const grids = (opt('--grid') ? [opt('--grid')] : Object.keys(GRIDS)) as GridName[];
+const scenarios = [...SCENARIOS, ...LARGE_SCENARIOS].filter((s) => (!only || s.id === only) && !s.id.startsWith('render-150') && !s.id.startsWith('render-300'));
+if (scenarios.length === 0) throw new Error(`Unknown FormX benchmark scenario: ${only}`);
+if (!Number.isSafeInteger(RUNS) || RUNS < 1) throw new Error('--runs must be a positive integer');
+if (grids.some((grid) => !Object.hasOwn(GRIDS, grid))) throw new Error('--grid must be sheet or datagrid');
+if (CHECK && !grids.includes('sheet')) throw new Error('--check requires the Data Sheet benchmark');
 
 const bundle = join(here, '..', '.out', 'formx-page.js');
 await build({
@@ -59,7 +64,8 @@ interface BenchApi {
 type W = { bench: BenchApi };
 
 async function openPage(): Promise<{ page: Page; cdp: CDPSession; close: () => Promise<void> }> {
-  const browser = await chromium.launch();
+  const channel = process.env.FORMX_BENCH_BROWSER_CHANNEL;
+  const browser = await chromium.launch(channel ? { channel } : {});
   const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
   await page.addInitScript('window.__name = (fn) => fn;');
   const origin = 'http://bench.local';
@@ -121,7 +127,7 @@ async function once(s: Scenario, type: string): Promise<Outcome> {
 const median = (xs: number[]) => [...xs].sort((a, b) => a - b)[Math.floor(xs.length / 2)]!;
 
 let missed = 0;
-const scenarios = [...SCENARIOS, ...LARGE_SCENARIOS].filter((s) => (!only || s.id === only) && !s.id.startsWith('render-150') && !s.id.startsWith('render-300'));
+let errors = 0;
 for (const grid of grids) {
   console.log(`\n${grid === 'sheet' ? 'Data Sheet (formxDataSheet)' : 'Data Grid (datagrid)'}, ${CPU_THROTTLE}× CPU throttle, median of ${RUNS}`);
   const results = [];
@@ -130,6 +136,7 @@ for (const grid of grids) {
     const runs: Outcome[] = [];
     for (let i = 0; i < RUNS; i++) runs.push(await once(s, GRIDS[grid]));
     const failed = runs.find((r) => r.error);
+    if (failed) errors++;
     const value = failed ? undefined : median(runs.map((r) => (r.ms ?? r.mb)!));
     const budget = s.targetMs ?? s.targetMb;
     const pass = value !== undefined && budget !== undefined ? value < budget : undefined;
@@ -144,15 +151,17 @@ for (const grid of grids) {
     recordedAt: new Date().toISOString(),
     cpuThrottle: CPU_THROTTLE,
     react: 'production build',
+    browserChannel: process.env.FORMX_BENCH_BROWSER_CHANNEL || 'chromium',
     runsPerScenario: RUNS,
     machine: { platform: platform(), release: release(), cpu: cpus()[0]?.model, cores: cpus().length, memoryGb: Math.round(totalmem() / 2 ** 30) },
     results,
   };
-  const outDir = join(here, '..', 'results');
-  mkdirSync(outDir, { recursive: true });
-  if (!only) writeFileSync(join(outDir, `formx-${grid}.json`), JSON.stringify(report, null, 2) + '\n');
+  if (!only) {
+    const outDir = process.env.FORMX_BENCH_OUTPUT_DIR || join(here, '..', 'results');
+    mkdirSync(outDir, { recursive: true });
+    writeFileSync(join(outDir, `formx-${grid}.json`), JSON.stringify(report, null, 2) + '\n');
+  }
 }
-if (CHECK && missed) {
-  console.error(`\n${missed} Data Sheet budget(s) missed.`);
-  process.exit(1);
-}
+if (errors) console.error(`\n${errors} benchmark scenario(s) failed to measure.`);
+if (CHECK && missed) console.error(`\n${missed} Data Sheet budget(s) missed.`);
+if (errors || (CHECK && missed)) process.exitCode = 1;

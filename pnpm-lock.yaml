@@ -342,7 +342,7 @@ importers:
         specifier: ^19.3.1
         version: 19.3.1(react@19.3.1)
 
-  packages/forms-intelicreator:
+  packages/forms-adapter:
     dependencies:
       '@formx/forms-builder':
         specifier: workspace:*
@@ -393,9 +393,9 @@ importers:
       '@formx/forms-react':
         specifier: workspace:*
         version: link:../forms-react
-      '@formx/forms-renderer':
+      '@formx/forms-view':
         specifier: workspace:*
-        version: link:../forms-renderer
+        version: link:../forms-view
     devDependencies:
       '@formx/forms-builder':
         specifier: workspace:*
@@ -427,9 +427,9 @@ importers:
       '@formx/forms-core':
         specifier: workspace:*
         version: link:../forms-core
-      '@formx/forms-renderer':
+      '@formx/forms-view':
         specifier: workspace:*
-        version: link:../forms-renderer
+        version: link:../forms-view
       '@tiptap/extension-highlight':
         specifier: ^3.34.0
         version: 3.34.0(@tiptap/core@3.34.0(@tiptap/pm@3.34.0))
@@ -489,7 +489,7 @@ importers:
         specifier: ^19.3.1
         version: 19.3.1(react@19.3.1)
 
-  packages/forms-renderer:
+  packages/forms-view:
     dependencies:
       '@formx/forms-core':
         specifier: workspace:*
@@ -512,9 +512,9 @@ importers:
       '@formx/forms-grid':
         specifier: workspace:*
         version: link:../../packages/forms-grid
-      '@formx/forms-intelicreator':
+      '@formx/forms-adapter':
         specifier: workspace:*
-        version: link:../../packages/forms-intelicreator
+        version: link:../../packages/forms-adapter
       '@formx/forms-pages':
         specifier: workspace:*
         version: link:../../packages/forms-pages

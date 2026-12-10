@@ -36,10 +36,10 @@ import { PICKLIST_CSS } from "./picklist-styles.js";
  * Typing searches as you go; 🔍 opens a dialog with columns (`gridColumns`), paging, sorting and
  * filters. Requests are configured in the builder under `formx.picklist` (method, URL, params,
  * headers, body, response paths). Hosts with their own record API can instead pass
- * `options.providers.picklist` (IntelliCreator maps `viewId` to its actions that way).
+ * `options.providers.picklist` (host application maps `viewId` to its actions that way).
  *
  * Filters (Phase 3) use the same filter model as the grids: the dialog's filter builder over the
- * search fields (`formx.picklist.fields`, or IntelliCreator's `searchspec`), fixed filters and
+ * search fields (`formx.picklist.fields`, or host application's `searchspec`), fixed filters and
  * default filters (values may come from other fields: {{data.country.code}}), sent to the API as
  * SQL "where" text ({{where}}), a react-querybuilder query ({{filter}}), single values
  * ({{filter.<field>}}, `filterMap`), or applied in the browser (`searchOn: 'client'`).

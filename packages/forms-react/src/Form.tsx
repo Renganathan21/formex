@@ -1,7 +1,7 @@
 import { forwardRef, lazy, Suspense, useCallback, useEffect, useId, useImperativeHandle, useMemo, useRef, useState, useSyncExternalStore, type ComponentType, type FormEvent, type Ref, useContext } from 'react';
 import { flushSync } from 'react-dom';
 import { createFormEngine, cssScopeClass, formLibsReady, libsNeeded, loadFormLibs, subscribeFormLibs, scopeCss, type FormEngine, type Node, type FormError, type FormSchema, type RenderMode, type Submission } from '@formx/forms-core';
-import { createTranslator, hasMarkup, loadSanitizer, sanitizerReady, subscribeSanitizer, validatePage, wizardPages, type Translator } from '@formx/forms-renderer';
+import { createTranslator, hasMarkup, loadSanitizer, sanitizerReady, subscribeSanitizer, validatePage, wizardPages, type Translator } from '@formx/forms-view';
 import { defaultReactRegistry } from './builtins.js';
 import { AuthContext, createSubmitPending, FormContext, SubmitPendingContext, type FormContextValue, type FormOptions } from './context.js';
 import type { AuthConfig } from './request.js';

@@ -17,7 +17,7 @@
     "@formx/forms-builder": "workspace:*",
     "@formx/forms-core": "workspace:*",
     "@formx/forms-grid": "workspace:*",
-    "@formx/forms-intelicreator": "workspace:*",
+    "@formx/forms-adapter": "workspace:*",
     "@formx/forms-pages": "workspace:*",
     "@formx/forms-react": "workspace:*",
     "esbuild": "0.28.2",

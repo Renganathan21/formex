@@ -75,7 +75,7 @@ describe('Pick List', () => {
     expect((screen.getByRole('combobox', { name: 'Currency' }) as HTMLInputElement).value).toBe('EUR');
   });
 
-  it('the search dialog lists records with the configured columns and POSTs the body template (IntelliCreator type name)', async () => {
+  it('the search dialog lists records with the configured columns and POSTs the body template (host application type name)', async () => {
     const calls = mockFetch();
     const user = userEvent.setup();
     let handle: FormHandle | null = null;
@@ -91,7 +91,7 @@ describe('Pick List', () => {
     await waitFor(() => expect(handle!.engine.getValue('account')).toMatchObject({ id: 'a1', relateDisplay: 'Alpha Re' }));
   });
 
-  it('a host provider serves schemas without an API (IntelliCreator viewId lookups)', async () => {
+  it('a host provider serves schemas without an API (host application viewId lookups)', async () => {
     const user = userEvent.setup();
     const picklist = vi.fn(async () => ({ items: [{ id: 9, relateDisplay: 'From provider' }] }));
     let handle: FormHandle | null = null;

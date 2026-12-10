@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 
 /**
- * The renderer's icons: one drawn set (24-unit grid, 1.75 stroke, round caps), sized by the
+ * The form view's icons: one drawn set (24-unit grid, 1.75 stroke, round caps), sized by the
  * surrounding font through `1em` unless a size is given, coloured by currentColor. Decorative
  * by default (aria-hidden); the button around an icon carries the accessible name.
  */

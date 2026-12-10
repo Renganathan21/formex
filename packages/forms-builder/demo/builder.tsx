@@ -6,14 +6,14 @@ import type { FormSchema } from '@formx/forms-core';
 import { FormBuilder } from '../src/index.js';
 // Phase 4: a team's own component (the starter kit's Rating).
 import { ratingComponent, STARTER_CSS } from '../../../apps/component-starter/src/index.js';
-// Everything else the library ships: page blocks, code blocks, animations, IntelliCreator customs.
+// Everything else the library ships: page blocks, code blocks, animations, host application customs.
 import { pagesComponents } from '../../forms-pages/src/index.js';
-import { intelicreatorComponents, registerInteliCreatorOperations } from '../../forms-intelicreator/src/index.js';
+import { hostComponents, registerHostOperations } from '../../forms-adapter/src/index.js';
 
 /** Builder demo: a claims / allocation form whose rules use every editor (formula, rule builder, logic, JS, legacy). */
 const registry = createReactRegistry();
-registry.register([...builtInComponents, dataSheetComponent, ratingComponent, ...pagesComponents, ...intelicreatorComponents]);
-registerInteliCreatorOperations();
+registry.register([...builtInComponents, dataSheetComponent, ratingComponent, ...pagesComponents, ...hostComponents]);
+registerHostOperations();
 
 const v = (ref: string) => ({ var: ref });
 const statusValues = (...xs: string[]) => ({ values: xs.map((x) => ({ label: x, value: x })) });

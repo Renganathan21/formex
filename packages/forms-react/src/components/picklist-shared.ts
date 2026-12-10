@@ -37,7 +37,7 @@ export interface PickListConfig {
   ttlMs?: number;
   /** "record" stores the whole object (default); "id" stores only its id. */
   store?: "record" | "id";
-  /** Fields the dialog's filter builder offers. Default: IntelliCreator's `searchspec.fields`, else the columns. */
+  /** Fields the dialog's filter builder offers. Default: host application's `searchspec.fields`, else the columns. */
   fields?: QueryField[];
   /** Fixed and default filters. */
   filters?: PickFilter[];
@@ -288,6 +288,6 @@ export const picklistComponents = [
     builder: { title: 'Pick List (lookup)', group: 'advanced', icon: 'search', weight: 5 },
     cell,
   }),
-  // IntelliCreator's type name: same component, same data shape, so stored forms work unchanged.
+  // host application's type name: same component, same data shape, so stored forms work unchanged.
   defineComponent({ type: 'PickListComponent', schema: { input: true }, emptyValue, normalize, load, features: PICKLIST_FEATURES, cell }),
 ];

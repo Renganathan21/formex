@@ -251,7 +251,7 @@ describe('same data contract as datagrid', () => {
     for (const x of meta.edits) e.setValue(x.path, x.value, { userEdit: true });
     const sort = (v: unknown): unknown => (Array.isArray(v) ? v.map(sort) : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, sort((v as Record<string, unknown>)[k])])) : v);
     // PickListComponent is a registered component here and adds `relateDisplay` to the record,
-    // as IntelliCreator's PickList setValue does; stock Form.io (the golden) has no PickList.
+    // as host application's PickList setValue does; stock Form.io (the golden) has no PickList.
     const dropRelate = (v: unknown): unknown => (Array.isArray(v) ? v.map(dropRelate) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).filter(([k]) => k !== 'relateDisplay').map(([k, x]) => [k, dropRelate(x)])) : v);
     expect(dropRelate(sort(e.getData()))).toEqual(dropRelate(golden.data));
   });

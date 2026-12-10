@@ -9,7 +9,7 @@ beforeAll(() => preloadBuilderEditor());
 import { ratingComponent, registerStarterComponents } from '../src/index.js';
 
 describe('Rating (starter kit)', () => {
-  test('passes the component check: renderer, builder, settings, Data Sheet, redraws', async () => {
+  test('passes the component check: form view, builder, settings, Data Sheet, redraws', async () => {
     const report = await checkComponent(ratingComponent, { sample: 4, other: 2 });
     expect(report.problems).toEqual([]);
     expect(report.checks.map((c) => c.name)).toEqual(

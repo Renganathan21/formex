@@ -3,7 +3,7 @@ import { expect, openFormX, test } from './page.js';
 
 /**
  * Phase 2 gate: "visual snapshot tests per component" and "axe accessibility checks pass".
- * Every type in the registry (built-ins, Data Sheet, Pages blocks, IntelliCreator customs) is
+ * Every type in the registry (built-ins, Data Sheet, Pages blocks, host application customs) is
  * rendered on its own with the builder's palette defaults, in create mode and in view mode.
  */
 // One test walks every component; give it room.

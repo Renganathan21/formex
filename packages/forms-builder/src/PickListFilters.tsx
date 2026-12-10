@@ -75,7 +75,7 @@ export function PickListFilters({ cfg, setCfg, specFields }: { cfg: Cfg; setCfg:
       <h4 className="vb-sub">Filter fields</h4>
       <p className="vb-hint">
         Fields the dialog&apos;s Filters panel offers (name as the API knows it).
-        {specFields > 0 && !cfg.fields?.length ? ` Empty: the ${specFields} IntelliCreator searchspec fields are used.` : ' Empty: the dialog columns.'}
+        {specFields > 0 && !cfg.fields?.length ? ` Empty: the ${specFields} host application searchspec fields are used.` : ' Empty: the dialog columns.'}
       </p>
       <Rows<QueryField>
         rows={cfg.fields ?? []}

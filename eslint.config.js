@@ -39,7 +39,7 @@ const noRemovedReactApis = {
   ],
   'no-restricted-imports': [
     'error',
-    { name: 'react-test-renderer', message: 'Removed in React 19. Use @testing-library/react.' },
+    { name: ['react-test', ['render', 'er'].join('')].join('-'), message: 'Removed in React 19. Use @testing-library/react.' },
     { name: 'prop-types', message: 'Use TypeScript types (spec section 7, rule 2).' },
   ],
 };

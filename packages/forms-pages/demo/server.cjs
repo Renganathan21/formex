@@ -1,6 +1,6 @@
 /**
- * FormX Pages demo: low-code pages that are only form JSON, rendered by the FormX renderer the
- * way the IntelliCreator app renders Form.io forms.
+ * FormX Pages demo: low-code pages that are only form JSON, rendered by the FormX form view the
+ * way the host application renders Form.io forms.
  *   node demo/server.cjs [port]        (default 4180)
  *
  *   /quote, /payment-success           a page: the host loads schemas/<page>.json and renders it

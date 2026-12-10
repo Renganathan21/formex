@@ -73,7 +73,7 @@ describe('loop protection', () => {
   });
 });
 
-describe('Form.io 5.2.5 parity found with real IntelliCreator forms', () => {
+describe('Form.io 5.2.5 parity found with real host application forms', () => {
   it('allowCalculateOverride keeps the submitted value on load (fromSubmission lock)', () => {
     const form: FormSchema = {
       components: [

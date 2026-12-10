@@ -11,7 +11,7 @@ export default defineConfig([
     clean: true,
     esbuildPlugins: [minifyCssPlugin],
     external: ['react', 'react-dom'],
-    // Spec section 7, rule 7: every renderer and builder entry file starts with "use client".
+    // Spec section 7, rule 7: every form view and builder entry file starts with "use client".
     banner: { js: '"use client";' },
   },
   {

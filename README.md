@@ -1,8 +1,19 @@
 # FormX
 
-An open-source, schema-compatible replacement for the Form.io builder and renderer. Any Form.io form JSON must load, render, calculate and validate the same way, with a faster grid and one expression engine for JSON Logic and JavaScript.
+A schema-compatible replacement for the Form.io builder and form view. The project aims to load, render, calculate and validate Form.io schemas the same way, with a faster grid and one expression engine for JSON Logic and JavaScript. Packages are currently marked `UNLICENSED`.
 
 The build follows the *FormX — Form.io Replica Build Spec* (Nov 11, 2026). Section numbers below refer to that spec.
+
+## Quick start
+
+With Node 22.12+ and Corepack installed, run:
+
+```sh
+corepack pnpm install --frozen-lockfile
+corepack pnpm dev
+```
+
+Open Studio at `http://127.0.0.1:3000/`. Visit `/playground` to try individual components and `/grid` for the 5,000-row Data Sheet demo. Run `corepack pnpm lint`, `corepack pnpm typecheck`, `corepack pnpm test`, and `corepack pnpm harness` to check your changes.
 
 ## Status
 
@@ -10,16 +21,16 @@ The build follows the *FormX — Form.io Replica Build Spec* (Nov 11, 2026). Sec
 |---|---|---|
 | 0. Harness | Monorepo, compatibility harness, perf baseline | **Done** — gate passes on synthetic seeds |
 | 1. Headless core | Loader, data model, evaluator, change engine, `process()` | **Done** — open items below |
-| 2. Renderer | React 18.3 / 19 components, wizard, i18n, the six customs | **Done**: gate passes (see below) |
+| 2. Form view | React 18.3 / 19 components, wizard, i18n, the six customs | **Done**: gate passes (see below) |
 | 3. Grid | Virtualised grid, batch API, filter / sort / export | **Import and order gate done**; the 4× throttle budgets are not met yet (see below) |
 | 4a. Builder | Palette, canvas, editors, live preview and test lab | **Done**: checks (lint), dependency inspector, save review with schema diff, test lab, both Form.io gate tests pass (see below) |
 | 4b. Pages | `formx*` page components, code sandbox, motion | **Done**: code blocks in an iframe sandbox, compile at save, hash approval, motion and the animation block; both gate checks pass in Chromium (see below) |
-| 5. Migration | IntelliCreator behind a per-form flag | **Started**: drop-in form and builder, the app's JSON Logic operations, inlineEditFilterGrid on the Data Sheet (this repo). Not yet wired into the app and creator repos. The phase 3 speed targets are deferred (the user's choice, 21 Nov 2026) |
+| 5. Migration | host application behind a per-form flag | **Started**: drop-in form and builder, the app's JSON Logic operations, inlineEditFilterGrid on the Data Sheet (this repo). Not yet wired into the app and creator repos. The phase 3 speed targets are deferred (the user's choice, 21 Nov 2026) |
 
 **Phase 0 gate** (section 18): *harness runs green against Form.io alone; perf baseline numbers recorded.*
 - `pnpm test` runs every fixture through stock `@formio/js` 5.2.5 and requires it to reproduce its recorded golden.
 - `tools/perf-bench/results/formio-5.2.5.baseline.json` holds the section 13 baseline.
-- Real schemas: two IntelliCreator forms (claims, receivable allocation) run in `fixtures/private/` (git-ignored) with synthetic submissions; both match Form.io. More are needed for the 50-schema target (see *Adding real schemas*).
+- Real schemas: two host application forms (claims, receivable allocation) run in `fixtures/private/` (git-ignored) with synthetic submissions; both match Form.io. More are needed for the 50-schema target (see *Adding real schemas*).
 - The harness blocks all network access (`tools/compat-harness/src/network.ts`): real forms call `fetch()` from custom JS and must never reach a live API.
 
 **Phase 1 gate**: *100% of seed schemas produce identical data and errors headlessly; cycle detection test; sandbox escape tests fail to escape.*
@@ -29,7 +40,7 @@ The build follows the *FormX — Form.io Replica Build Spec* (Nov 11, 2026). Sec
 
 **Phase 2 gate**: *customs match the class versions; green on React 19 / next / canary; zero React Compiler and hooks lint errors; no classes; visual snapshots; axe; seed schemas diff clean in the browser.*
 - Done: zero React Compiler / hooks lint errors with no disable comments; no classes; all 20 seed schemas render in `<Form>` (jsdom) with Form.io's data and exactly its visible inputs on screen; 13 interaction tests (calculation, conditionals, submit and error summary, `validateOn: blur`, view mode, datagrid, editgrid, wizard, custom component, per-field re-render isolation, StrictMode).
-- Customs: `PickListComponent` (forms-react) and `DownloadFile`, `TableCustom`, `InputPopup`, `UrlOpenerComponent` (`@formx/forms-intelicreator`, with host providers for downloads and AI). A saved record loads and submits unchanged in edit and view mode. `inlineEditFilterGrid` is replaced by the Data Sheet (spec phase 5); its Excel import with review becomes the grid's import (phase 3).
+- Customs: `PickListComponent` (forms-react) and `DownloadFile`, `TableCustom`, `InputPopup`, `UrlOpenerComponent` (`@formx/forms-adapter`, with host providers for downloads and AI). A saved record loads and submits unchanged in edit and view mode. `inlineEditFilterGrid` is replaced by the Data Sheet (spec phase 5); its Excel import with review becomes the grid's import (phase 3).
 - React versions: every React package's tests pass on React 18.3, 19.3.1, `next` (19.3.0-canary-d5736f09-20260507) and `canary` (19.3.0-canary-6ff25743-20261117), checked 19 Nov 2026. CI runs all four.
 - In Chromium (`pnpm test:browser`, `tools/browser-tests`):
   - all 20 seed schemas match the Form.io goldens;
@@ -83,8 +94,8 @@ The open questions in spec section 19 that the build could not wait for. Each is
 ## Open items
 
 - **Need from the team:** the 50 real schemas; the source of the six custom components and of the ~40 custom JSON Logic ops (each Moment op needs a parity test); the patched `DataGrid.js` for the remaining patch behaviours.
-- **Core:** editgrid open-row edits write straight to data (totals see unsaved values; Form.io keeps an `editRows` buffer). Nested forms render inline `components`; loading by `src` / `path` needs the schema provider. `formula` expressions are phase 3. Async expressions are P2.
-- **Renderer:** input masks, rich-text editors (Quill / CKEditor), address autocomplete and `dataSrc: "resource"` need provider adapters. The library is linted for React Compiler but not yet built with it. Template overrides are a registry only.
+- **Core:** nested forms render inline `components`; loading by `src` / `path` needs the schema provider. `formula` expressions are phase 3. Async expressions are P2.
+- **Form view:** input masks, rich-text editors (Quill / CKEditor), address autocomplete and `dataSrc: "resource"` need provider adapters. The library is linted for React Compiler but not yet built with it. Template overrides are a registry only.
 - **Pages:** not built yet: Lottie / Rive files, exit animations and View Transitions for state changes, the `shadow` sandbox mode, a block-to-palette publish ("block as component"), Monaco editors (the code editor is a plain text area). Page states use `page.state` with panel conditions instead of a separate `formxState` component.
 - **Performance:** headless, unthrottled, 1,000 rows × 12 columns: load ~120 ms, one cell edit ~3 ms, ROE bulk update ~45 ms (stock Form.io: minutes). The 4× throttle budgets are not met yet (see the phase 3 gate).
 
@@ -122,7 +133,7 @@ A spreadsheet-style alternative to `datagrid`, registered as `type: "formxDataSh
     - A cell whose text equals the exported text of the current value is unchanged, so export → import never rewrites anything (tested for CSV and Excel, in jsdom and Chromium).
     - Calculated, disabled and rule-locked cells keep their value and are listed. Labels map back to option values, Excel date serials become dates, and row limits are respected.
     - Rows missing from the file are deleted only if the user ticks **Delete them**, never below the minimum row count.
-    - Apply is one change event and one undo step. Replaces the import-with-review of IntelliCreator's `inlineEditFilterGrid`.
+    - Apply is one change event and one undo step. Replaces the import-with-review of the host application's `inlineEditFilterGrid`.
   - **Row checkboxes** (`checkboxSelection`), with "check all" and a bar for the checked rows: delete and duplicate (through the row features and their hooks), export, and custom actions.
   - **Custom actions** (`actions.list`): toolbar buttons whose JavaScript receives `params.rows` and `params.indexes`. Returning the rows writes back only the fields that changed, in one undo step. A `sheetAction` event is sent to the app either way.
   - **Row grouping** (`groupBy`, from the column menu): collapsible group rows with counts and subtotals. It works with the keyboard and is saved with the view.
@@ -153,15 +164,23 @@ A spreadsheet-style alternative to `datagrid`, registered as `type: "formxDataSh
   - every row feature has before and after hooks.
 - Demo: `packages/forms-grid/demo` (bundle with esbuild, serve the folder).
 
-## Migrating IntelliCreator (phase 5, `@formx/forms-intelicreator`)
+## Migrating a host application (phase 5, `@formx/forms-adapter`)
 
 The swap is per form, behind a flag, with the same JSON and the same backend APIs:
 
-- **App** (`intelicreator-application-frontend`): where a screen renders `<Form>` from `@formio/react`, render `<FormioForm>` for the forms the flag enables. It takes the same props (`form`, `submission`, `onSubmit(submission)`, `onChange({ data, changed, isValid }, flags)`, `onFormReady` / `onReady`, `options: { sanitize, readOnly, validateOn, noAlerts, flatten, disableCalculation }`). The instance it hands over has the Form.io calls the app uses: `getComponent(key)` with `setValue(v, flags)`, `getValue()`, `disabled`, `visible`, `component` + `redraw()`, `setItems(items)`; `data`, `submission`, `everyComponent`, `on` / `emit`. Changes to `instance.component` go to a private copy that `redraw()` applies; the schema shared with other rows is never changed.
-- **JSON Logic operations**: the app's `utils/formioDateOperations.js` is ported line for line on Moment (`INTELICREATOR_DATE_OPERATIONS`: currentDate, today, now, add, subtract, addDuration, subtractDuration, add/subtract Days, Weeks, Months, Years, Hours, Minutes, startOf, endOf, diff, isBefore, isAfter, isSame, isBetween, formatDate, getYear, getMonth, getDay, getDayOfWeek, getHour, getMinute, moment). The app's own test cases pass on it. `modify_data` / `modifyData` (JSON Logic and JavaScript) and `applyManualValue` write through component `setValue`, never by mutating data. `window.modifyData` keeps working by pointing the app's bridge at `modifyData` from this package.
+- **Host application**: where a screen renders `<Form>` from `@formio/react`, render `<FormioForm>` for the forms the flag enables. It takes the same props (`form`, `submission`, `onSubmit(submission)`, `onChange({ data, changed, isValid }, flags)`, `onFormReady` / `onReady`, `options: { sanitize, readOnly, validateOn, noAlerts, flatten, disableCalculation }`). The instance it hands over has the Form.io calls the app uses: `getComponent(key)` with `setValue(v, flags)`, `getValue()`, `disabled`, `visible`, `component` + `redraw()`, `setItems(items)`; `data`, `submission`, `everyComponent`, `on` / `emit`. Changes to `instance.component` go to a private copy that `redraw()` applies; the schema shared with other rows is never changed.
+- **JSON Logic operations**: the app's `utils/formioDateOperations.js` is ported line for line on Moment (`HOST_DATE_OPERATIONS`: currentDate, today, now, add, subtract, addDuration, subtractDuration, add/subtract Days, Weeks, Months, Years, Hours, Minutes, startOf, endOf, diff, isBefore, isAfter, isSame, isBetween, formatDate, getYear, getMonth, getDay, getDayOfWeek, getHour, getMinute, moment). The app's own test cases pass on it. `modify_data` / `modifyData` (JSON Logic and JavaScript) and `applyManualValue` write through component `setValue`, never by mutating data. `window.modifyData` keeps working by pointing the app's bridge at `modifyData` from this package.
 - **Custom components**: the six types keep their names and data shapes. `inlineEditFilterGrid` opens the grid named by `dataKey` in a Data Sheet dialog on a copy (view, search, filter, delete, export, import with review; only `editableInExport` columns change); "Save changes" writes the rows back in one change.
-- **Creator** (`intelicreator-creator-frontend`): `<FormioBuilder form onChange options={builderSchema} layouts={FormLayouts.json} isSuperAdmin />` from `@formx/forms-intelicreator/builder` replaces `<FormBuilder>`. builderSchema palette switches map onto the palette; the "Select a Layout" list opens in the template gallery for an empty form; undo / redo, preview, checks and the save review are built in (the creator's history arrays and remount-by-key go away). Only super admins see the form JSON and approve code blocks. The creator keeps its `save-form-schema` call.
+- **Host authoring app**: `<FormioBuilder form onChange options={builderSchema} layouts={FormLayouts.json} isSuperAdmin />` from `@formx/forms-adapter/builder` replaces `<FormBuilder>`. builderSchema palette switches map onto the palette; the "Select a Layout" list opens in the template gallery for an empty form; undo / redo, preview, checks and the save review are built in (the creator's history arrays and remount-by-key go away). Only super admins see the form JSON and approve code blocks. The creator keeps its `save-form-schema` call.
 - **Not yet**: changes in the app and creator repos themselves, installing the packages there (they are not published), the per-form flag storage, removing the patched Form.io grid, React 19 in the app, and the gate (all app tests with the flag on, then two release cycles).
+
+### Pilot checks
+
+1. Run `pnpm harness:pilot` with the approved claims and receivable-allocation cases under `fixtures/private/`. Both must match their recorded Form.io goldens and produce the same data, errors and visible paths in FormX. The pilot command keeps results in the terminal.
+2. In each host, use `isFormXEnabled(formId, enabledFormIds)` to choose between the existing Form.io component and the corresponding FormX adapter. The adapter package and its `/builder` entry both export the helper. Use the same server-controlled list of persisted form IDs in both hosts. Start with an empty list and verify that removing an enabled ID restores the Form.io path with the existing schema and submission.
+3. Restrict publishing schemas that can execute JavaScript to trusted administrators in the host. Both form view paths need this trust check before loading a schema. The evaluator's `sandboxed` setting provides partial global filtering. Page code blocks have a separate policy and runtime.
+4. Run host tests for create, edit and view, covering actual submissions, API-driven choices, and custom components with mocked endpoints. The headless pilot harness compares against stock Form.io and covers its fixture flows. Host tests must also cover behavior introduced by the host application's patches.
+5. Measure cold load, cell edit latency and filtering on representative hardware for grid-heavy pilot forms. For a synthetic comparison, run `pnpm perf:formx -- --grid sheet --check`. Set `FORMX_BENCH_BROWSER_CHANNEL=chrome` to use an installed Chrome. Set `FORMX_BENCH_OUTPUT_DIR` to a scratch directory to keep local results separate from the checked-in baseline.
 
 ## Code blocks and motion (`@formx/forms-pages`, spec 15.3–15.5, 15.9)
 
@@ -178,7 +197,7 @@ The swap is per form, behind a flag, with the same JSON and the same backend API
 
 `<FormBuilder initialForm registry sampleData editor="modal" | "drawer" />`. Demo: `node packages/forms-builder/demo/server.cjs` serves the page and a mock API on port 4175.
 
-- **WYSIWYG canvas**: the real renderer draws the form (columns side by side, flex rows, panels, tabs, grids as one template row), with a frame, a ⚙ edit icon and a hover toolbar (drag, edit, JSON, move, duplicate, remove) on every component. Drop before / after / inside; Ctrl+Z / Ctrl+Y; Alt+↑↓ moves, Enter edits, Delete removes.
+- **WYSIWYG canvas**: the real form view draws the form (columns side by side, flex rows, panels, tabs, grids as one template row), with a frame, a ⚙ edit icon and a hover toolbar (drag, edit, JSON, move, duplicate, remove) on every component. Drop before / after / inside; Ctrl+Z / Ctrl+Y; Alt+↑↓ moves, Enter edits, Delete removes.
 - **Component editor**, as a dialog or a right-side overlay panel (builder setting, switchable): Form.io's tabs — Display, Data, Validation, API, Conditional, Logic, Layout — plus JSON, for every component, with a live preview. Edits go to a draft until Save; a just-dropped component is removed again on Cancel.
 - **JSON Logic**: rule builder (conditions, logic triggers), formula builder (calculations), raw JSON Logic and JavaScript modes. Each shows its reading in words, the fields it depends on and its result on the sample data. Switching modes never loses the previous rule; anything that cannot convert is explained in a toast.
 - **Redraw & refresh** (Data tab): `redrawOn`, `refreshOn`, `clearOnRefresh`, picked from the form's fields, for every component.
@@ -195,7 +214,7 @@ The swap is per form, behind a flag, with the same JSON and the same backend API
 - **Path picker**: every path setting (Set a value, Toggle, "Put it in", loading and error keys, a code block's reads and writes) suggests the form's fields and `page.*` keys as you type.
 - **Form wizard** (toolbar, and from the template gallery): builds a whole form in five steps. 1 *Fields*: pick elements and how many of each, describe the form in your own words, or start from a template (or the form being built); rename, retype, set options and table columns; "Suggest what is missing" adds the fields that usually go together (claim number → claim date, contact details → consent…) and table totals. 2 *Layout*: one page, sections, tabs or wizard steps, each with 1–3 columns. 3 *Place*: each field's section, width (full, half, third) and order. 4 *Rules*: required, "show only when", totals under tables. 5 *Review*: a live preview; create the form or add it to the one being built (one Undo restores the old form). `features.wizard: false` hides it.
 - **Description engine** (`generateForm`, `suggestFields`, `buildFromPlan` in `@formx/forms-builder/headless`, no AI service): about 80 field concepts (people, contact, address, insurance references, dates, money, files, consent…) with types, masks and validation; "status (open, closed)" makes a choice or dropdown; "list of repairs with item, qty and price" makes a table with Amount = Qty × Price and a total; "show reason when status is rejected" makes a condition; "Step 1: …" lines make a wizard; "all required" marks every field.
-- **Pick List** (`picklist`, and IntelliCreator's `PickListComponent` with the same data shape): typeahead, search dialog with columns and paging, optional full-record fetch. Requests live under `formx.picklist` — method, URL, query params, headers, body, response paths — with `{{text}}`, `{{page}}`, `{{pageSize}}`, `{{id}}`, `{{data.x}}` placeholders and a Test button. Hosts can pass `options.providers.picklist` instead (IntelliCreator maps its `viewId` lookups that way). Select with a URL source gets the same request editor (`formx.request`: method, params, body).
+- **Pick List** (`picklist`, and the host application's `PickListComponent` with the same data shape): typeahead, search dialog with columns and paging, optional full-record fetch. Requests live under `formx.picklist` — method, URL, query params, headers, body, response paths — with `{{text}}`, `{{page}}`, `{{pageSize}}`, `{{id}}`, `{{data.x}}` placeholders and a Test button. Hosts can pass `options.providers.picklist` instead (host application maps its `viewId` lookups that way). Select with a URL source gets the same request editor (`formx.request`: method, params, body).
 
 ## Script variables (Form.io parity)
 
@@ -299,12 +318,12 @@ URL dropdowns follow Form.io:
 ```
 packages/
   forms-core        headless: no React import; browser, Worker or Node     (phase 1)
-  forms-renderer    framework-free render state: wizard, i18n, templates   (phase 2)
+  forms-view    framework-free render state: wizard, i18n, templates   (phase 2)
   forms-react       <Form>, hooks, defineComponent; React 18.3 and 19       (phase 2)
   forms-grid        virtualised grid                                         (phase 3)
   forms-builder     <FormBuilder>, preview and test lab                      (phase 4a)
   forms-pages       FormX Pages                                             (phase 4b)
-  forms-intelicreator  IntelliCreator's custom components                    (phase 2)
+  forms-adapter  host application's custom components                    (phase 2)
 tools/
   compat-harness    Form.io 5.2.5 vs FormX: diffs data, errors, visible set
   perf-bench        section 13 scenarios in Chromium at 4x CPU throttle
@@ -313,7 +332,7 @@ fixtures/
   private/          real schemas before anonymising; git-ignored
 ```
 
-The IntelliCreator preset (`@formx/intelicreator-preset`) is not in this repo. It holds tenant-specific providers, Keycloak wiring and the legacy window globals, so it lives in a private repo that depends on these packages.
+The host application preset is not in this repo. It holds tenant-specific providers, Keycloak wiring and the legacy window globals, so it lives in a private repo that depends on these packages.
 
 ## Commands
 
@@ -326,6 +345,7 @@ Requires Node 22.12+ and pnpm through corepack (`corepack enable` once, or prefi
 | `pnpm build` / `pnpm typecheck` / `pnpm lint` | Turbo across all packages. |
 | `pnpm test` | Unit tests plus the Form.io characterization suite (the phase 0 gate). |
 | `pnpm harness` | Report: Form.io vs its golden, and FormX vs Form.io, per case. Writes `tools/compat-harness/reports/latest.json`. |
+| `pnpm harness:pilot` | Require both private host application pilot fixtures to pass against Form.io and their recorded goldens. |
 | `pnpm harness -- datagrid` | Only cases whose id or tags contain `datagrid`. |
 | `pnpm harness:record` | Re-record Form.io goldens. Each case runs twice; a case that disagrees with itself is reported FLAKY and not recorded. Review the git diff afterwards. |
 | `pnpm perf` | Record the stock Form.io perf baseline (slow: minutes). `pnpm perf -- render-150` runs one scenario. |
@@ -350,18 +370,18 @@ A run loads the form, sets the submission, waits until data and visibility settl
 - `errors`: `{ path, ruleName, message }` for every error, sorted.
 - `visible`: the path of every visible component instance, sorted.
 
-The FormX adapter (`tools/compat-harness/src/adapters/formx.ts`) reports every case as pending until phase 1 connects it to `@formx/forms-core`. Pending never fails a run; a diff or an error does.
+The FormX adapter runs the schema through `@formx/forms-core`. The standard harness fails on diffs and errors. The pilot command also requires both recorded goldens and a passing comparison for each form.
 
 ### Adding real schemas
 
-1. Export the form JSON and a matching submission from IntelliCreator into `fixtures/private/<name>/` (git-ignored).
+1. Export the form JSON and a matching submission from the host application into `fixtures/private/<name>/` (git-ignored).
 2. Replace personal and client data in `submission.json` with fake values of the same type and shape. Keep values that conditions compare against (statuses, codes) when they are not sensitive, or the case stops testing the rule.
-3. Move the folder to `fixtures/real/<name>/`, add a `case.json`, run `pnpm harness:record`, and review the golden before committing.
+3. Add `case.json` with representative edits. Record the golden locally with `pnpm harness:record -- <name>`. Check the schema, submission, and resulting golden for sensitive data before moving an approved anonymized copy to `fixtures/real/<name>/` for shared coverage.
 
 ## Rules enforced in code
 
 - No classes anywhere under `packages/` (ESLint `no-restricted-syntax`, section 7 rule 1).
-- No APIs React 19 removed (`ReactDOM.render`, `findDOMNode`, `prop-types`, `react-test-renderer`).
+- No APIs React 19 removed (`ReactDOM.render`, `findDOMNode`, `prop-types`).
 - `forms-core` cannot import React (section 7 rule 7).
 - React Compiler and hooks lint at zero errors for `.tsx` files.
 - React packages build with a `"use client"` banner; peer dependency `react ^18.3.0 || >=19.0.0`.
@@ -385,6 +405,6 @@ Section 19 questions still open (Q1, Q4, Q5, Q9 and Q10 were decided provisional
 | Publishing anything | Q6 licence and GitHub org (packages are `UNLICENSED` until decided) |
 | Untrusted schemas | Q4 confirm: QuickJS isolate or trusted-only |
 | Phase 3 | Q7 server pagination provider; how to close the 4× throttle budgets (per-column row engine, worker, or revised budgets); +1.4 kB gzip engine size from the phase 3 performance work (budgets not raised) |
-| Size budgets | Up front, gzip, after the builder-experience phase: engine 31.2 kB (budget 30.8), renderer 75.9 kB (74.5), renderer + Data Sheet 104.7 kB (103.0), builder 102.5 kB (98.0). The builder-experience phase added 1.0 kB (side-panel tabs, device menu, team templates; the gallery, outline and state menus load on demand). Phase 4a added 1.6 kB to the builder (save review, preview mocks, id round-trip); phase 4b added 0.2 kB to the renderer and 0.6 kB to the builder (motion hook, Animate step, polling limit, code permissions). Code blocks, the compiler, motion, Checks and Test lab all load on demand. Budgets not raised |
+| Size budgets | Up front, gzip, after the builder-experience phase: engine 31.2 kB (budget 30.8), form view 75.9 kB (74.5), form view + Data Sheet 104.7 kB (103.0), builder 102.5 kB (98.0). The builder-experience phase added 1.0 kB (side-panel tabs, device menu, team templates; the gallery, outline and state menus load on demand). Phase 4a added 1.6 kB to the builder (save review, preview mocks, id round-trip); phase 4b added 0.2 kB to the form view and 0.6 kB to the builder (motion hook, Animate step, polling limit, code permissions). Code blocks, the compiler, motion, Checks and Test lab all load on demand. Budgets not raised |
 | Phase 4 | Q2 permanent Form.io compatibility |
 | Any time | Q3 framework adapters, Q8 premium components, Q11 app React 19 upgrade (recommended to start now) |

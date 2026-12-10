@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "harness": "tsx src/cli.ts run",
+    "pilot": "tsx src/cli.ts pilot",
     "record": "tsx src/cli.ts record",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"

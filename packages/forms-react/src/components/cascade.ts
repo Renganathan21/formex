@@ -15,7 +15,7 @@ import type { ComponentRenderProps } from '../registry.js';
  *   parent's value are listed; options without that property are listed for every parent.
  *
  * Clearing the value when a parent changes is the engine's job (it treats the parents as
- * refresh triggers), so it also happens without a renderer and runs down the whole chain.
+ * refresh triggers), so it also happens without a form view and runs down the whole chain.
  */
 
 export interface CascadeState {

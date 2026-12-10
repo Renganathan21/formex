@@ -1,7 +1,7 @@
 /**
  * @formx/forms-builder
  *
- * <FormBuilder>: a WYSIWYG drag-and-drop canvas (the real renderer with builder frames),
+ * <FormBuilder>: a WYSIWYG drag-and-drop canvas (the real form view with builder frames),
  * a component editor with Form.io's tabs (Display, Data, Validation, API, Conditional,
  * Logic, Layout, JSON) as a dialog or a side panel, visual JSON Logic editors, and a live
  * preview on sample data. Stores plain Form.io JSON.

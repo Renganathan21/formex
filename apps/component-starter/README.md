@@ -174,7 +174,7 @@ test('rating works everywhere', async () => {
 
 `checkComponent` covers these checks:
 
-- **Renderer:** draws in create, edit and view modes.
+- **Form view:** draws in create, edit and view modes.
 - **Values:** keeps the value it was given, stores plain JSON, and picks up a value written from outside.
 - **Redraws:** does not redraw when another field changes.
 - **`toString`:** returns text.

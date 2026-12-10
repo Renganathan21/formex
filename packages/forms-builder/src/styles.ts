@@ -1,4 +1,4 @@
-/** Builder chrome. Builder tokens are --b-*; the canvas form itself uses the renderer's --v-* tokens. */
+/** Builder chrome. Builder tokens are --b-*; the canvas form itself uses the form view's --v-* tokens. */
 export const FORMX_BUILDER_CSS = `
 .vb-root {
   --b-bg: #f1f5f9;

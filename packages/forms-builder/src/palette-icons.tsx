@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { IconPaths } from '@formx/forms-react';
 
-/** Palette icons: one drawn set (same grid and stroke as the renderer's icons), by component type. */
+/** Palette icons: one drawn set (same grid and stroke as the form view's icons), by component type. */
 const D: Record<string, string[]> = {
   textfield: ['M5 7V5h14v2', 'M12 5v14', 'M9 19h6'],
   textarea: ['M4 6h16', 'M4 10h16', 'M4 14h16', 'M4 18h9'],

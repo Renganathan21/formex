@@ -17,6 +17,7 @@ import { runCases, type CheckStatus } from './runner.js';
  */
 
 const [, , command = 'run', filter] = process.argv;
+const pilotCaseIds = ['private/claims', 'private/receivable-allocation'];
 const icon: Record<CheckStatus, string> = { pass: 'PASS', fail: 'FAIL', 'no-golden': 'NEW ', pending: 'TODO', error: 'ERR ' };
 
 async function record(): Promise<number> {
@@ -45,8 +46,17 @@ async function record(): Promise<number> {
   return failures ? 1 : 0;
 }
 
-async function run(): Promise<number> {
-  const cases = loadCases(filter);
+async function run(pilot = false): Promise<number> {
+  const cases = pilot
+    ? loadCases('private/').filter(({ id }) => pilotCaseIds.includes(id))
+    : loadCases(filter);
+  if (pilot) {
+    const missing = pilotCaseIds.filter((id) => !cases.some((c) => c.id === id));
+    if (missing.length) {
+      console.error(`Missing pilot fixtures: ${missing.join(', ')}`);
+      return 1;
+    }
+  }
   if (cases.length === 0) {
     console.log('No cases found under fixtures/.');
     return 1;
@@ -67,12 +77,18 @@ async function run(): Promise<number> {
   console.log(`${baseline.name} vs golden: ${fmt(summary.counts.baseline)}`);
   console.log(`${candidate.name} vs ${baseline.name}: ${fmt(summary.counts.candidate)}`);
 
+  if (pilot) {
+    const passed = summary.reports.every((r) => r.baseline.status === 'pass' && r.candidate.status === 'pass');
+    if (!passed) console.error('Each pilot fixture needs a recorded Form.io golden and a passing FormX comparison.');
+    return passed ? 0 : 1;
+  }
+
   const reportDir = join(dirname(fileURLToPath(import.meta.url)), '..', 'reports');
   mkdirSync(reportDir, { recursive: true });
   writeFileSync(join(reportDir, 'latest.json'), JSON.stringify(summary, null, 2));
   return summary.ok ? 0 : 1;
 }
 
-const code = command === 'record' ? await record() : await run();
+const code = command === 'record' ? await record() : await run(command === 'pilot');
 // Form.io leaves timers running in jsdom; exit explicitly.
 process.exit(code);

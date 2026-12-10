@@ -11,7 +11,7 @@ import * as ReactDomClient from 'react-dom/client';
 import * as JsxRuntime from 'react/jsx-runtime';
 import { parsePath, setIn, type FormEngine } from '@formx/forms-core';
 import { BuilderContext, NavigateContext, useFormContext, type ComponentRenderProps, type NavigateFn } from '@formx/forms-react';
-import { sanitizeHtml } from '@formx/forms-renderer';
+import { sanitizeHtml } from '@formx/forms-view';
 import type { CodeBlockSchema, CodeOptions, CodeVerdict } from '@formx/forms-core';
 import { codeHash, codeVerdict, normalizeCodePath as normalize, pathAllowed, runnableJs } from '@formx/forms-core/code';
 import { frameDocument, type FromBlock } from './frame.js';

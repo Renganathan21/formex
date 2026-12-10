@@ -1636,7 +1636,7 @@ export function DataSheet({ node, state }: ComponentRenderProps) {
                 filling={filling}
                 handle={handle}
                 readOnly={readOnly}
-                renderers={columns.map((c) => registry.get(c.schema.type)?.cell?.render)}
+                cellViews={columns.map((c) => registry.get(c.schema.type)?.cell?.render)}
                 cellNode={(c) => engine.getNode(cellPath(d, c))}
                 onToggle={(col) => startEdit(r, col, null, 'edit')}
                 gutterW={gutterW}
@@ -1792,7 +1792,7 @@ interface SheetRowProps {
   filling: string;
   handle: number;
   readOnly: boolean;
-  renderers: Array<CellRender | undefined>;
+  cellViews: Array<CellRender | undefined>;
   cellNode: (col: SheetColumn) => Node | undefined;
   onToggle: (col: number) => void;
   gutterW: number;
@@ -1856,7 +1856,7 @@ const SheetRow = memo(function SheetRow(p: SheetRowProps) {
         ]
           .filter(Boolean)
           .join(' ');
-        const Render = p.renderers[i];
+        const Render = p.cellViews[i];
         const cellNode = Render ? p.cellNode(col) : undefined;
         return (
           <div

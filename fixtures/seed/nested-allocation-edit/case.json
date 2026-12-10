@@ -1,0 +1,5 @@
+{
+  "description": "Editing one allocation row reveals its required reference without affecting other rows.",
+  "tags": ["datagrid", "validation", "pilot"],
+  "edits": [{ "path": "allocation.lines[1].type", "value": "manual" }]
+}

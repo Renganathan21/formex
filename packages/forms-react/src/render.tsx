@@ -1,6 +1,6 @@
 import { Component, lazy, memo, Suspense, useCallback, useEffect, useId, useRef, useState, useSyncExternalStore, type CSSProperties, type Dispatch, type ReactNode, type SetStateAction, useContext } from 'react';
 import { extractStyles, INPUT_FEATURES, scopeCss, type ComponentSchema, type FieldState, type Node } from '@formx/forms-core';
-import { sanitizeHtml, sanitizerReady, subscribeSanitizer } from '@formx/forms-renderer';
+import { sanitizeHtml, sanitizerReady, subscribeSanitizer } from '@formx/forms-view';
 import { BuilderContext } from './builder.js';
 import { CellContext, NodeContext, ScopeContext, useFormContext, type FormOptions } from './context.js';
 import { useNodeState } from './hooks.js';

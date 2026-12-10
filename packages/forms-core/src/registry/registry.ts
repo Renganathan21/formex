@@ -18,7 +18,7 @@ export type ComponentKind = 'input' | 'button' | 'layout' | 'content' | 'contain
 
 /**
  * A component definition is plain data plus functions (spec section 11). The core
- * reads the fields below; renderer packages add their own (render, editForm, builder,
+ * reads the fields below; form view packages add their own (render, editForm, builder,
  * cell) and the core passes them through untouched.
  */
 export interface ComponentDefinition {
