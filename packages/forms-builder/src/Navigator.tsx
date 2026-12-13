@@ -108,7 +108,7 @@ export function TemplateGallery({ team, onDeleteTeam, builtIns = true, onUse, on
                 setSaveDesc('');
               }}
             >
-              <input className="vb-input" value={saveTitle} onChange={(e) => setSaveTitle(e.target.value)} placeholder="Name, e.g. Motor claim" aria-label="Template name" />
+              <input className="vb-input" value={saveTitle} onChange={(e) => setSaveTitle(e.target.value)} placeholder="Name, e.g. Workshop booking" aria-label="Template name" />
               <input className="vb-input" value={saveDesc} onChange={(e) => setSaveDesc(e.target.value)} placeholder="What it is for (optional)" aria-label="Template description" />
               <button type="submit" className="vb-btn" disabled={!saveTitle.trim()}>
                 Save this form as a template

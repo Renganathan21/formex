@@ -178,7 +178,7 @@ export function FormWizard({ registry, templates, current, onCreate, onClose }: 
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               aria-label="Describe the form"
-              placeholder={'Motor claim: policy number, claimant name, email, phone, accident date,\nstatus (open, approved, rejected),\nlist of repairs with item, qty and price,\nshow rejection reason when status is rejected,\nupload photos, all required'}
+              placeholder={'Workshop booking: organizer name, email, phone, workshop date,\nstatus (open, approved, rejected),\nlist of materials with item, qty and price,\nshow rejection reason when status is rejected,\nupload photos, all required'}
             />
             <button
               type="button"

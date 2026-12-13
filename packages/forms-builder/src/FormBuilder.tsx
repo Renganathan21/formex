@@ -68,6 +68,8 @@ const writeTemplates = (list: FormTemplate[]) => {
  * sample data. The builder only edits Form.io JSON.
  */
 export interface FormBuilderProps {
+  /** Workspace view shown when the builder first opens. */
+  initialView?: BuilderView;
   initialForm: FormSchema;
   registry: ReactComponentRegistry;
   /** Data the preview and the rule results start from (a saved submission). */
@@ -231,7 +233,7 @@ const EMPTY: Record<string, unknown> = {};
 
 const ALL_ON: BuilderFeatures = {};
 
-export function FormBuilder({ initialForm, registry, sampleData = EMPTY, editor = 'modal', editOnAdd = true, onChange, blocks, onBlocksChange, allowBlocks = true, features = ALL_ON, auth, onSave, lab, onLabChange, permissions, code, templates, onTemplatesChange }: FormBuilderProps) {
+export function FormBuilder({ initialForm, initialView = 'builder', registry, sampleData = EMPTY, editor = 'modal', editOnAdd = true, onChange, blocks, onBlocksChange, allowBlocks = true, features = ALL_ON, auth, onSave, lab, onLabChange, permissions, code, templates, onTemplatesChange }: FormBuilderProps) {
   const previewOptions = useMemo(() => ({ code: { ...code, enabled: true, preview: true } }), [code]);
   const appAuth = useContext(AuthContext);
   const authValue = auth ?? appAuth;
@@ -280,7 +282,7 @@ export function FormBuilder({ initialForm, registry, sampleData = EMPTY, editor 
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [editing, setEditing] = useState<{ id: string; tab?: EditorTab; isNew?: boolean } | null>(null);
   const [presentation, setPresentation] = useState<EditorPresentation>(editor);
-  const [view, setView] = useState<View>('builder');
+  const [view, setView] = useState<View>(initialView);
   const [search, setSearch] = useState('');
   const [previewData, setPreviewData] = useState<Record<string, unknown>>(sampleData);
   const [previewMode, setPreviewMode] = useState<'create' | 'edit' | 'view'>('edit');
